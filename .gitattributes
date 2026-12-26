@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.gb binary
+*.gbc binary
+*.stl binary
+*.3mf binary
+*.zip binary
+*.pdf binary
+*.png binary
+*.jpg binary
+firmware/emulator/gbfox binary
+firmware/emulator/dsm_test binary
+firmware/emulator/pin_listen binary

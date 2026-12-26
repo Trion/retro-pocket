@@ -1,0 +1,34 @@
+** Drc report for retro_pocket.kicad_pcb **
+** Created on 2026-12-26T20:44:38 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 4 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(105.0000 mm, 50.0000 mm): Segment on Edge.Cuts
+    @(107.3000 mm, 51.5000 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(105.0000 mm, 50.0000 mm): Segment on Edge.Cuts
+    @(116.7000 mm, 51.5000 mm): Segment of J1 on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(148.7600 mm, 94.6200 mm): Segment of J3 on F.Silkscreen
+    @(124.1100 mm, 95.1000 mm): PTH pad 25 [SELECT] of U5
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(148.7600 mm, 94.6200 mm): Segment of J3 on F.Silkscreen
+    @(141.8900 mm, 95.1000 mm): PTH pad 16 [LCD_RST] of U5
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

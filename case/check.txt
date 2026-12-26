@@ -1,0 +1,60 @@
+ok   shell_front one closed body 1 bodies, 14.5 cm3, 71.0 x 105.0 x 8.0
+ok      flat on the bed 4989 mm2
+ok   shell_back one closed body 1 bodies, 19.7 cm3, 71.0 x 105.0 x 12.6
+ok      flat on the bed 6396 mm2
+ok   btn_a one closed body 1 bodies, 0.4 cm3, 11.4 x 11.4 x 7.7
+ok      flat on the bed 57 mm2
+ok   btn_b one closed body 1 bodies, 0.4 cm3, 11.4 x 11.4 x 7.7
+ok      flat on the bed 57 mm2
+ok   btn_select one closed body 1 bodies, 0.2 cm3, 10.6 x 5.4 x 7.4
+ok      flat on the bed 18 mm2
+ok   btn_start one closed body 1 bodies, 0.2 cm3, 10.6 x 5.4 x 7.4
+ok      flat on the bed 18 mm2
+ok   btn_menu one closed body 1 bodies, 0.2 cm3, 7.4 x 7.4 x 7.4
+ok      flat on the bed 16 mm2
+ok   btn_volp one closed body 1 bodies, 0.2 cm3, 7.4 x 7.4 x 7.4
+ok      flat on the bed 16 mm2
+ok   btn_volm one closed body 1 bodies, 0.2 cm3, 7.4 x 7.4 x 7.4
+ok      flat on the bed 16 mm2
+ok   btn_dpad one closed body 1 bodies, 1.9 cm3, 24.8 x 24.8 x 8.9
+ok      flat on the bed 263 mm2
+ok   screws only pierce the four thin skins 3.14 mm3
+collisions checked: 26 parts
+ok   air around the glass 0.35 mm (at least 0.25)
+ok   air around the screen board 0.60 mm (at least 0.3)
+ok   air behind the Luckfox 0.87 mm (at least 0.4)
+ok   air around the battery 0.25 mm (at least 0.2)
+ok   battery to its plug 0.90 mm (at least 0.5)
+ok   battery to Luckfox 4.77 mm (at least 0.5)
+ok   cable plugs in the back shell 0.18 mm (at least 0.15)
+ok   shells 0.00 mm (at least 0)
+ok   board drops straight into the back shell overlap -0.00 mm3
+ok   front shell goes on straight overlap 0.00 mm3
+ok   btn_a rests above its switch 0.15 mm (at least 0.1)
+ok   btn_a moves freely 0.30 mm (at least 0.15)
+ok   btn_a reaches its switch pressed 0.5 mm
+ok   btn_b rests above its switch 0.15 mm (at least 0.1)
+ok   btn_b moves freely 0.30 mm (at least 0.15)
+ok   btn_b reaches its switch pressed 0.5 mm
+ok   btn_select rests above its switch 0.15 mm (at least 0.1)
+ok   btn_select moves freely 0.30 mm (at least 0.15)
+ok   btn_select reaches its switch pressed 0.5 mm
+ok   btn_start rests above its switch 0.15 mm (at least 0.1)
+ok   btn_start moves freely 0.30 mm (at least 0.15)
+ok   btn_start reaches its switch pressed 0.5 mm
+ok   btn_menu rests above its switch 0.15 mm (at least 0.1)
+ok   btn_menu moves freely 0.30 mm (at least 0.15)
+ok   btn_menu reaches its switch pressed 0.5 mm
+ok   btn_volp rests above its switch 0.15 mm (at least 0.1)
+ok   btn_volp moves freely 0.30 mm (at least 0.15)
+ok   btn_volp reaches its switch pressed 0.5 mm
+ok   btn_volm rests above its switch 0.15 mm (at least 0.1)
+ok   btn_volm moves freely 0.30 mm (at least 0.15)
+ok   btn_volm reaches its switch pressed 0.5 mm
+ok   btn_dpad rests above its switch 0.15 mm (at least 0.1)
+ok   btn_dpad moves freely 0.50 mm (at least 0.15)
+ok   btn_dpad tilted 3 degrees switch 1.31, shell 0.000
+ok   btn_dpad tilted 3 degrees switch 1.31, shell 0.000
+ok   btn_dpad tilted 3 degrees switch 1.31, shell 0.000
+ok   btn_dpad tilted 3 degrees switch 1.31, shell 0.000
+outside size [np.float64(71.0), np.float64(105.0), np.float64(19.0)] | PROBLEMS: 0

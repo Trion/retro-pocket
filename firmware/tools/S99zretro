@@ -1,0 +1,28 @@
+#!/bin/sh
+# Luckfox Pico: backlight on (GPIO0_A4 high), free the screen from the text console, start the Game Boy games in /root/roms.
+# The fbtft driver guesses the backlight direction and gets it wrong with this screen board.
+[ "$1" = stop ] && { killall gbfox 2>/dev/null; exit 0; }
+[ "$1" = start ] || exit 0
+n=0
+while [ ! -e /dev/fb0 ] && [ ! -e /dev/spidev0.0 ] && [ $n -lt 10 ]; do sleep 1; n=$((n+1)); done
+for v in /sys/class/vtconsole/vtcon*; do
+	grep -q "frame buffer" $v/name && echo 0 > $v/bind
+done
+is_on() { v=$(io -4 0xFF380070 | awk '{print $2}'); [ $((0x$v & 0x10)) -ne 0 ]; }
+for p in 0 1; do
+	is_on || [ ! -e /dev/fb0 ] && break
+	echo $p > /sys/class/backlight/fb_st7789v/bl_power
+done
+is_on && echo "backlight on" || echo "backlight pin still low"
+if [ -x /root/retro/gbfox ] && ls /root/roms/*.gb* >/dev/null 2>&1; then
+	set -- $(ls /root/roms/*.gb /root/roms/*.gbc 2>/dev/null)
+	# hand the screen from the slow fb driver to the emulator itself (60 pictures/s)
+	D=/sys/bus/spi
+	[ -e $D/drivers/fb_st7789v/spi0.0 ] && echo spi0.0 > $D/drivers/fb_st7789v/unbind
+	echo spidev > $D/devices/spi0.0/driver_override
+	[ -e /dev/spidev0.0 ] || echo spi0.0 > $D/drivers/spidev/bind
+	n=0; while [ ! -e /dev/spidev0.0 ] && [ $n -lt 5 ]; do sleep 1; n=$((n+1)); done
+	/root/retro/gbfox -s -a "$@" >/tmp/gbfox.log 2>&1 </dev/null &
+else
+	python3 /root/retro/lcd_test.py
+fi
