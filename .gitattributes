@@ -10,3 +10,5 @@
 firmware/emulator/gbfox binary
 firmware/emulator/dsm_test binary
 firmware/emulator/pin_listen binary
+*.gif binary
+*.mp4 binary

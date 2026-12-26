@@ -42,4 +42,5 @@ The first case was 28 mm thick because the computer board sat in sockets. Solder
 
 - Build revision D and measure the supply, charging current and battery life
 - Listen to the amplifier and speaker
-- Print the case and check the real fit of the screen
+- Check the real fit of the screen and board in the printed case
+- Make the engraved button names on the case easier to read

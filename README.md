@@ -4,9 +4,9 @@
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![KiCad 10](https://img.shields.io/badge/KiCad-10-314CB0) ![Board: 2 layers, 66 x 100 mm](https://img.shields.io/badge/PCB-2%20layers%2C%2066%20x%20100%20mm-6b2c5b) ![DRC: 0 errors](https://img.shields.io/badge/DRC-0%20errors-brightgreen) ![ERC: 0 errors](https://img.shields.io/badge/ERC-0%20errors-brightgreen)
 
-| Case (render) | Board, front (render) | Board, back (render) |
+| Printed case (photo) | Board, front (render) | Board, back (render) |
 | :---: | :---: | :---: |
-| ![Case, cream and dark grey with red A and B buttons](docs/images/case-front.png) | ![Front of the board](docs/images/pcb-front.png) | ![Back of the board](docs/images/pcb-back.png) |
+| ![Printed case held in a hand, white and grey with red A and B buttons](docs/images/printed-front.jpg) | ![Front of the board](docs/images/pcb-front.png) | ![Back of the board](docs/images/pcb-back.png) |
 
 Retro Pocket plays Game Boy games on a [Luckfox Pico](https://wiki.luckfox.com/Luckfox-Pico-Plus-Mini/) (Rockchip RV1103) and a 1.54" screen. One board carries the buttons, battery charger, 5 V supply and loudspeaker amplifier. The design files, factory files, program and print files are all in this repository.
 
@@ -22,7 +22,7 @@ Made for the [Retro Board Jam](https://fabplane.com/retro-board-jam) (19 to 31 D
 | Sound signal | **Works on real hardware** | Right notes measured on the output pins, no breaks, also after a restart |
 | Circuit board, revision D | Ready to order, **not built yet** | [DRC](hardware/reports/drc.rpt): 0 errors, 4 silkscreen warnings, 0 open connections. [ERC](hardware/reports/erc.rpt): 0 errors |
 | Amplifier and speaker | **Not tested yet** | Circuit only |
-| Printed case | Sliced, **not printed yet** | [Collision and fit check](case/check.txt) on the computer: 0 problems |
+| Printed case | **Printed**, shells and buttons go together | [Photos and video](#case). Not yet tried with the board, screen or battery inside. [Fit check](case/check.txt) on the computer: 0 problems |
 
 ## Specifications
 
@@ -97,9 +97,21 @@ It took four revisions to get here. [The design log](docs/design-log.md) shows e
 
 ## Case
 
-| | | |
+The first print, still empty: no board or screen inside yet.
+
+![Printed case turned in a hand](docs/images/printed-case.gif)
+
+*[Sharper video, MP4](docs/images/printed-case.mp4)*
+
+| Front shell with buttons | Back | Side |
 | :---: | :---: | :---: |
-| ![Angle view](docs/images/case-angle.png) | ![Back view](docs/images/case-back.png) | ![Inside the back shell](docs/images/case-inside.png) |
+| ![Printed front shell with all buttons in place](docs/images/printed-front-shell.jpg) | ![Printed back shell with vents and four screw holes](docs/images/printed-back.jpg) | ![Printed case from the side](docs/images/printed-side.jpg) |
+
+The engraved button names came out faint on this print. The photos show a white front shell; the renders below show cream.
+
+| Front (render) | Back (render) | Inside the back shell (render) |
+| :---: | :---: | :---: |
+| ![Front of the case](docs/images/case-front.png) | ![Back view](docs/images/case-back.png) | ![Inside the back shell](docs/images/case-inside.png) |
 
 ![All parts pulled apart](docs/images/case-exploded.png)
 
@@ -142,7 +154,7 @@ The design was made in conversation with Claude (Anthropic) in Claude Code.
 | --- | --- |
 | Chose the idea, the modules, the size and the look | Read datasheets and proposed the circuit |
 | Turned down the first part layouts and set the direction for the last one with photos of real boards | Wrote the scripts that draw the schematic and place the parts |
-| Built the breadboard, found the wiring fault, judged the picture on the real screen | Wrote the screen, sound and button code, and measured it on the connected board |
+| Built the breadboard, found the wiring fault, printed the case, judged the picture on the real screen | Wrote the screen, sound and button code, and measured it on the connected board |
 | Decided on batteries with built-in protection and on the 19 mm case | Designed the case and wrote its collision checks |
 
 Tracks were routed with [Freerouting](https://github.com/freerouting/freerouting), and KiCad's own checks were run on the result. [The design log](docs/design-log.md) lists problems that were found and how they were solved.

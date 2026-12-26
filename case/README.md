@@ -2,6 +2,8 @@
 
 **71 x 105 x 19 mm**, buttons stand about 1 mm higher. For board revision D. Four plates for the Bambu Lab A1, 0.4 nozzle, 0.20 mm, PLA, **no supports, no multi-colour unit**.
 
+![Case at an angle (render)](../docs/images/case-angle.png)
+
 ![All parts pulled apart](../docs/images/case-exploded.png)
 
 | File in `print/` | Colour | Time | PLA |
@@ -13,7 +15,13 @@
 
 Times and grams are from Bambu Studio. Single STL files are in `print/parts/`, already turned the right way for printing.
 
-**Nothing has been printed or assembled yet.** All fits were checked on the computer only ([check.txt](check.txt)).
+| Front | Back | Side |
+| :---: | :---: | :---: |
+| ![Printed case, front](../docs/images/printed-front.jpg) | ![Printed case, back](../docs/images/printed-back.jpg) | ![Printed case, side](../docs/images/printed-side.jpg) |
+
+**All four plates have been printed, and the shells and buttons go together.** The case has not been tried with the board, screen, speaker or battery inside. Those fits were checked on the computer only ([check.txt](check.txt)).
+
+Known fault: the engraved button names (MENU, SELECT, START, A, B) are faint and hard to read on the first print.
 
 ## What to buy
 
