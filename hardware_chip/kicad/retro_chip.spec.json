@@ -790,10 +790,10 @@
    "id": "rv1103g1",
    "nets": {
     "1": null,
-    "2": null,
-    "3": null,
-    "4": null,
-    "5": null,
+    "2": "GPIO3_C5",
+    "3": "GPIO3_C6",
+    "4": "GPIO3_C7",
+    "5": "GPIO3_D0",
     "6": "VDD_0V9",
     "7": "VCC_3V3",
     "8": "SD_DET",
@@ -2430,11 +2430,36 @@
    ]
   },
   {
+   "ref": "J6",
+   "nets": {
+    "1": "VSW",
+    "3": "GND",
+    "5": "VCC_3V3",
+    "7": "VOL_DN",
+    "9": "VOL_UP",
+    "2": "VCC_1V8",
+    "4": "GPIO3_D0",
+    "6": "GPIO3_C7",
+    "8": "GPIO3_C6",
+    "10": "GPIO3_C5"
+   },
+   "group": "15. Extra pins",
+   "symbol": "Connector_Generic:Conn_02x05_Odd_Even",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical",
+   "value": "EXTRA PINS",
+   "at": [
+    40.82,
+    53.4,
+    270,
+    "back"
+   ]
+  },
+  {
    "ref": "H1",
    "nets": {
     "1": "GND"
    },
-   "group": "15. Screw holes",
+   "group": "16. Screw holes",
    "symbol": "Mechanical:MountingHole_Pad",
    "footprint": "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom",
    "value": "M2.5",
@@ -2450,7 +2475,7 @@
    "nets": {
     "1": "GND"
    },
-   "group": "15. Screw holes",
+   "group": "16. Screw holes",
    "symbol": "Mechanical:MountingHole_Pad",
    "footprint": "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom",
    "value": "M2.5",
@@ -2466,7 +2491,7 @@
    "nets": {
     "1": "GND"
    },
-   "group": "15. Screw holes",
+   "group": "16. Screw holes",
    "symbol": "Mechanical:MountingHole_Pad",
    "footprint": "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom",
    "value": "M2.5",
@@ -2482,7 +2507,7 @@
    "nets": {
     "1": "GND"
    },
-   "group": "15. Screw holes",
+   "group": "16. Screw holes",
    "symbol": "Mechanical:MountingHole_Pad",
    "footprint": "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom",
    "value": "M2.5",
@@ -2504,8 +2529,8 @@
   "VCC_3V3",
   "USB_1V8"
  ],
- "rev": "1",
- "date": "2026-12-27",
+ "rev": "2",
+ "date": "2026-12-28",
  "pages": [
   {
    "name": "overview",
@@ -2766,7 +2791,7 @@
      16,
      5.5,
      "Service",
-     "recovery, UART"
+     "recovery, extra pins"
     ],
     [
      "line",
@@ -2789,7 +2814,7 @@
      81,
      53.5,
      1.5,
-     "ADC, UART2",
+     "ADC, GPIO",
      "black"
     ],
     [
@@ -6907,6 +6932,82 @@
      "input"
     ],
     [
+     "wire",
+     [
+      91,
+      71
+     ],
+     [
+      98,
+      71
+     ]
+    ],
+    [
+     "port",
+     "GPIO3_C5",
+     98,
+     71,
+     "right",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     [
+      91,
+      72
+     ],
+     [
+      98,
+      72
+     ]
+    ],
+    [
+     "port",
+     "GPIO3_C6",
+     98,
+     72,
+     "right",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     [
+      91,
+      73
+     ],
+     [
+      98,
+      73
+     ]
+    ],
+    [
+     "port",
+     "GPIO3_C7",
+     98,
+     73,
+     "right",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     [
+      91,
+      74
+     ],
+     [
+      98,
+      74
+     ]
+    ],
+    [
+     "port",
+     "GPIO3_D0",
+     98,
+     74,
+     "right",
+     "bidirectional"
+    ],
+    [
      "part",
      "R25",
      94.5,
@@ -7140,7 +7241,7 @@
      54,
      95.5,
      1.5,
-     "Not used: Ethernet, microphones, camera pins 1 to 5 and 76 to 87 (1.8 V only)",
+     "Not used: Ethernet, microphones, camera pins 1 and 76 to 87 (1.8 V only)",
      "black"
     ],
     [
@@ -9535,6 +9636,188 @@
      153,
      78,
      "down"
+    ],
+    [
+     "cell",
+     4,
+     99,
+     84,
+     14,
+     "EXTRA PINS",
+     "Left column 3.3 V, shared with the volume buttons.  Right column 1.8 V only: 3.3 V can destroy these chip pins"
+    ],
+    [
+     "part",
+     "J6",
+     44,
+     108,
+     0,
+     0,
+     {
+      "ref": [
+       -1,
+       -3.4
+      ],
+      "val": [
+       0.6,
+       -3.4
+      ]
+     }
+    ],
+    [
+     "wire",
+     "J6.4",
+     [
+      52,
+      107
+     ]
+    ],
+    [
+     "port",
+     "GPIO3_D0",
+     52,
+     107,
+     "right",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     "J6.6",
+     [
+      52,
+      108
+     ]
+    ],
+    [
+     "port",
+     "GPIO3_C7",
+     52,
+     108,
+     "right",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     "J6.8",
+     [
+      52,
+      109
+     ]
+    ],
+    [
+     "port",
+     "GPIO3_C6",
+     52,
+     109,
+     "right",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     "J6.10",
+     [
+      52,
+      110
+     ]
+    ],
+    [
+     "port",
+     "GPIO3_C5",
+     52,
+     110,
+     "right",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     [
+      36,
+      109
+     ],
+     "J6.7"
+    ],
+    [
+     "port",
+     "VOL_DN",
+     36,
+     109,
+     "left",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     [
+      36,
+      110
+     ],
+     "J6.9"
+    ],
+    [
+     "port",
+     "VOL_UP",
+     36,
+     110,
+     "left",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     [
+      38,
+      106
+     ],
+     "J6.1"
+    ],
+    [
+     "pwr",
+     "VSW",
+     38,
+     106,
+     "left"
+    ],
+    [
+     "wire",
+     [
+      40,
+      107
+     ],
+     "J6.3"
+    ],
+    [
+     "gnd",
+     40,
+     107,
+     "left"
+    ],
+    [
+     "wire",
+     [
+      38,
+      108
+     ],
+     "J6.5"
+    ],
+    [
+     "pwr",
+     "VCC_3V3",
+     38,
+     108,
+     "left"
+    ],
+    [
+     "wire",
+     "J6.2",
+     [
+      50,
+      106
+     ]
+    ],
+    [
+     "pwr",
+     "VCC_1V8",
+     50,
+     106,
+     "right"
     ]
    ],
    "link": [
@@ -9723,7 +10006,7 @@
    "side": "back"
   },
   {
-   "text": "GND",
+   "text": "G",
    "x": 43.519999999999996,
    "y": 48.7,
    "size": 0.8,
@@ -9738,9 +10021,86 @@
   },
   {
    "text": "RECOVERY",
-   "x": 57.0,
-   "y": 54.4,
+   "x": 58.7,
+   "y": 54.6,
    "size": 0.9,
+   "side": "back"
+  },
+  {
+   "text": "C5",
+   "x": 50.980000000000004,
+   "y": 57.5,
+   "size": 1,
+   "side": "back"
+  },
+  {
+   "text": "C6",
+   "x": 48.44,
+   "y": 57.5,
+   "size": 1,
+   "side": "back"
+  },
+  {
+   "text": "C7",
+   "x": 45.9,
+   "y": 57.5,
+   "size": 1,
+   "side": "back"
+  },
+  {
+   "text": "D0",
+   "x": 43.36,
+   "y": 57.5,
+   "size": 1,
+   "side": "back"
+  },
+  {
+   "text": "1V8",
+   "x": 40.42,
+   "y": 57.5,
+   "size": 1,
+   "side": "back"
+  },
+  {
+   "text": "UP",
+   "x": 50.980000000000004,
+   "y": 51.95,
+   "size": 1,
+   "side": "back"
+  },
+  {
+   "text": "DN",
+   "x": 48.44,
+   "y": 51.95,
+   "size": 1,
+   "side": "back"
+  },
+  {
+   "text": "3V",
+   "x": 45.9,
+   "y": 51.95,
+   "size": 1,
+   "side": "back"
+  },
+  {
+   "text": "G",
+   "x": 43.36,
+   "y": 51.95,
+   "size": 1,
+   "side": "back"
+  },
+  {
+   "text": "VSW",
+   "x": 40.82,
+   "y": 51.95,
+   "size": 1,
+   "side": "back"
+  },
+  {
+   "text": "1.8 V ONLY",
+   "x": 45.9,
+   "y": 59.2,
+   "size": 1,
    "side": "back"
   },
   {
@@ -9793,7 +10153,7 @@
    "side": "back"
   },
   {
-   "text": "RETRO POCKET CHIP 1",
+   "text": "RETRO POCKET CHIP 2",
    "x": 22.5,
    "y": 86.5,
    "size": 1.4,
@@ -11113,6 +11473,38 @@
     ],
     [
      42.5,
+     18.8
+    ],
+    [
+     26.0,
+     18.8
+    ],
+    [
+     25.6,
+     19.2
+    ],
+    [
+     24.6,
+     19.2
+    ],
+    [
+     24.2,
+     18.8
+    ],
+    [
+     23.0,
+     18.8
+    ],
+    [
+     22.6,
+     19.2
+    ],
+    [
+     21.6,
+     19.2
+    ],
+    [
+     21.2,
      18.8
     ],
     [
@@ -12864,9 +13256,6 @@
    ]
   }
  },
- "no_vias": [
-  "U5"
- ],
  "quiet": [
   [
    23.3,
@@ -12875,5 +13264,8 @@
    38.8,
    "back"
   ]
+ ],
+ "no_vias": [
+  "U5"
  ]
 }

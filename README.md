@@ -102,7 +102,7 @@ It took four revisions to get here. [The design log](docs/design-log.md) shows e
 
 ## Chip board
 
-The next step: the same console with the RV1103 processor directly on a 4-layer board. One USB-C for charging and data, a memory card socket at the top edge, and no 5 V booster. The front stays the same.
+The next step: the same console with the RV1103 processor directly on a 4-layer board. One USB-C for charging, programming and files, 10 holes with extra pins for other projects, a memory card socket at the top edge, and no 5 V booster. The front stays the same.
 
 | Front (render) | Back (render) | New back shell (render) |
 | :---: | :---: | :---: |

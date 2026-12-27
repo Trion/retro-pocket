@@ -1,14 +1,11 @@
 ** Drc report for retro_chip.kicad_pcb **
-** Created on 2026-12-28T02:07:27 **
+** Created on 2026-12-28T03:11:16 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 8 DRC violations **
-[via_dangling]: Via is not connected or connected on only one layer
+[track_dangling]: Track has unconnected end
     Local override; warning
-    @(111.4325 mm, 93.6755 mm): Via [VCC_3V3] on F.Cu - B.Cu
-[via_dangling]: Via is not connected or connected on only one layer
-    Local override; warning
-    @(136.4459 mm, 101.4755 mm): Via [VCC_3V3] on F.Cu - B.Cu
+    @(139.9850 mm, 75.6750 mm): Track [GPIO3_C5] on B.Cu, length 0.1768 mm
 [track_dangling]: Track has unconnected end
     Local override; warning
     @(145.4500 mm, 68.7000 mm): Track [SD_D0] on F.Cu, length 2.4749 mm
@@ -20,10 +17,9 @@
     Rule: board setup constraints silk; warning
     @(105.0000 mm, 50.0000 mm): Segment on Edge.Cuts
     @(116.7000 mm, 51.5000 mm): Segment of J1 on B.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(107.9536 mm, 87.3100 mm): Segment of R11 on B.Silkscreen
-    @(108.2500 mm, 87.7100 mm): Polygon of U3 on B.Silkscreen
+[lib_footprint_mismatch]: Footprint 'PinHeader_2x05_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(140.8200 mm, 103.4000 mm): Footprint J6
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(108.2500 mm, 97.3100 mm): Polygon of U6 on B.Silkscreen
@@ -32,6 +28,10 @@
     Rule: board setup constraints silk; warning
     @(108.2500 mm, 92.5100 mm): Polygon of U4 on B.Silkscreen
     @(107.9536 mm, 92.1100 mm): Segment of R14 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(107.9536 mm, 87.3100 mm): Segment of R11 on B.Silkscreen
+    @(108.2500 mm, 87.7100 mm): Polygon of U3 on B.Silkscreen
 
 ** Found 0 unconnected pads **
 

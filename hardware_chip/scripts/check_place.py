@@ -1,7 +1,7 @@
 """Measures the placement on the board file. Run with KiCad's python: check_place.py <retro_chip.kicad_pcb>. Distances are straight lines between pad centres, not tracks."""
 import pcbnew, sys, math, re, os, collections
 b = pcbnew.LoadBoard(sys.argv[1]); mm = pcbnew.ToMM; bad = 0; FP = {f.GetReference(): f for f in b.GetFootprints()}
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../case/scripts'); import params as C
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../case_pocket/scripts'); import params as C
 def at(p): return mm(p.GetPosition().x) - 100, mm(p.GetPosition().y) - 50
 def pad(r, n): return next(p for p in FP[r].Pads() if p.GetNumber() == str(n))
 def gap(p, q): return math.dist(at(p), at(q))
@@ -21,7 +21,8 @@ L = min(gap(p, q) for r in ('L1', 'L2', 'L3') for p in FP[r].Pads() for q in FP[
 sd = {n: gap(pad('J3', a), pad('U5', c)) for n, a, c in (('CLK', 5, 11), ('CMD', 3, 12), ('D0', 7, 10), ('D1', 8, 9), ('D2', 1, 14), ('D3', 2, 13))}; t('card lines short', max(sd.values()) < 40, {k: round(v, 1) for k, v in sd.items()})
 for u, vin, sw, l, cin in (('U3', 4, 3, 'L1', 'C5'), ('U4', 4, 3, 'L2', 'C9'), ('U6', 4, 3, 'L3', 'C12')): d = [round(gap(pad(u, vin), pad(cin, 1)), 1), round(gap(pad(u, sw), pad(l, 1)), 1)]; t(f'{u}: input capacitor and coil at the chip', max(d) <= 3, d)
 def box(f, l): c = f.GetCourtyard(l).BBox(); return mm(c.GetLeft()) - 100, mm(c.GetTop()) - 50, mm(c.GetRight()) - 100, mm(c.GetBottom()) - 50
-back = {r: box(f, pcbnew.B_CrtYd) for r, f in FP.items() if f.IsFlipped()}; hit = lambda a, c: a[0] < c[2] and c[0] < a[2] and a[1] < c[3] and c[1] < a[3]
+# J6 is left empty: only its copper counts
+back = {r: box(f, pcbnew.B_CrtYd) for r, f in FP.items() if f.IsFlipped()}; q = [(mm(p.GetBoundingBox().GetTop()) - 50, mm(p.GetBoundingBox().GetBottom()) - 50) for p in FP['J6'].Pads()]; back['J6'] = back['J6'][0], min(v[0] for v in q), back['J6'][2], max(v[1] for v in q); hit = lambda a, c: a[0] < c[2] and c[0] < a[2] and a[1] < c[3] and c[1] < a[3]
 for n, q in (('battery', C.BATT), ('speaker', C.SPK)): z = (q[0], q[1], q[0] + q[2], q[1] + q[3]); h = [r for r, k in back.items() if hit(k, z)]; t(f'{n} space free on the back', not h, h)
 holes = [(r, p) for r, f in FP.items() for p in f.Pads() if p.HasHole()]
 h = [(r, o) for r, p in holes for o, k in back.items() if o != r and hit(k, (at(p)[0] - .9, at(p)[1] - .9, at(p)[0] + .9, at(p)[1] + .9))]; t('no back part on another part\'s pins', not h, h)

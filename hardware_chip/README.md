@@ -20,6 +20,7 @@ The RV1103 processor sits directly on the board. Screen, buttons, USB, power swi
 | USB-C | Charging only; the module has a second one for data | One socket for charging and data |
 | Memory card | In the module, case must be opened | Socket at the top edge |
 | Layers | 2 | 4 |
+| Extra pins | None | 10 holes, see [below](#extra-pins) |
 | Assembly | Possible by hand | By machine: pins are 0.35 mm apart, parts on both sides |
 
 ## Files
@@ -42,9 +43,43 @@ The RV1103 processor sits directly on the board. Screen, buttons, USB, power swi
 | :---: | :---: |
 | ![Back copper](../docs/images/chip/copper-back.jpg) | ![Front copper](../docs/images/chip/copper-front.jpg) |
 
+## USB
+
+The USB-C socket is wired to the processor (D+ and D- through the protection part U1 and 2.2 ohm), so the same cable charges, programs and copies files.
+
+- **Programming:** hold RECOVERY, plug in USB and switch on. The chip then waits for Rockchip's tool on the computer.
+- **Files and programs:** with Linux running, `adb push` over the same cable, if the image has adb on as the Luckfox image does. Or take out the memory card and copy on a computer.
+- Not tried on this board, because it has not been built.
+
+## Extra pins
+
+A free header, **J6**, sits on the back below the test pads: 2 x 5 holes, 2.54 mm apart. It comes empty; solder wires or pins yourself. Names as printed on the board, seen from the back, left to right:
+
+| Top row | Chip | Level | Can also be |
+| --- | --- | --- | --- |
+| UP | GPIO1_C5, pin 60 | 3.3 V | UART4 TX, PWM9. Shared with the volume-up button |
+| DN | GPIO1_C4, pin 61 | 3.3 V | UART4 RX, PWM8. Shared with the volume-down button |
+| 3V | 3.3 V supply | | For small sensors |
+| G | Ground | | |
+| VSW | Battery or USB, after the power switch | 3.4 to 5 V | |
+
+| Bottom row | Chip | Level | Can also be |
+| --- | --- | --- | --- |
+| C5 | GPIO3_C5, pin 2 | **1.8 V only** | |
+| C6 | GPIO3_C6, pin 3 | **1.8 V only** | PWM7 |
+| C7 | GPIO3_C7, pin 4 | **1.8 V only** | I2C4 SCL, UART5 TX |
+| D0 | GPIO3_D0, pin 5 | **1.8 V only** | I2C4 SDA, UART5 RX |
+| 1V8 | 1.8 V supply | | Under 100 mA, thin track |
+
+- **Never put 3.3 V on C5, C6, C7 or D0**: it can destroy the chip. 3.3 V modules need a level shifter there. The chip has no free 3.3 V pin left, so UP and DN are shared with buttons. When they are used for something else, do not press those buttons: they connect the pin to ground.
+- I2C needs its own pull-up resistors to 1V8.
+- SPI at 3.3 V: the screen holes (J4) carry SPI0. TX, RX and G beside J6 are the serial console, 115200 baud, 3.3 V.
+- Pins fitted here do not fit in the case: the battery and speaker lie next to them. For the case use thin wires with tape over the solder joints.
+- Each other use must be switched on in the Linux device tree. Not tried.
+
 ## What was checked (28 December 2026)
 
-- KiCad: electrical check 0 errors, board check 0 errors, 0 open connections, board matches schematic. 8 small warnings remain: 5 about white print, 3 about loose copper ends.
+- KiCad: electrical check 0 errors, board check 0 errors, 0 open connections, board matches schematic. 8 small warnings remain: 5 about white print, 2 about short loose copper ends, 1 because the print around J6 was left out.
 - The drawn circuit was read back and compared with the chip's pin list and with revision D: supplies, all 21 signals, voltages at worst tolerance, switch-on order.
 - The chip's solder pads were compared with JLCPCB's own part. All 89 pads and pin names agree.
 - The 3D models of the LCSC parts were laid over the board: their pads match, and nothing touches the case ([result](../case_chip/check_real.txt)). The coils keep KiCad's model, because LCSC's model shows a taller type.

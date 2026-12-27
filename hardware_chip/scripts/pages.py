@@ -25,7 +25,7 @@ def overview():
     p = Page('overview', 'Overview', 'A4'); box = lambda x, y, w, h, *t: p.add('box', x, y, w, h, *t); red = lambda *q: p.add('line', [list(a) for a in q], 'red', .6, 1); blk = lambda *q: p.add('line', [list(a) for a in q], 'black', .25, 1); t = lambda x, y, s: p.text(x, y, s, 1.5)
     box(6, 11, 12, 6, 'USB-C', 'power and data'); box(6, 26, 12, 6, 'Charger', 'TP4056, 500 mA'); box(6, 41, 12, 6, 'Battery', '3.7 V, protected'); box(24, 11, 12, 6, 'USB or battery', 'Q1, D3'); box(42, 11, 12, 6, 'On/off', 'Q2, slide switch')
     box(42, 23, 14, 5.5, 'Step 1: 0.9 V', 'TLV62569P'); box(42, 34, 14, 5.5, 'Step 2: 1.8 V', 'TLV62569'); box(42, 45, 14, 5.5, 'Step 3: 3.3 V', 'TLV62569'); box(66, 9, 14, 48, 'RV1103G1', 'Cortex-A7', '64 MB inside')
-    for y, a, b, n, w in ((9, 'Screen', '1.54 inch ST7789', 'SPI', 16), (17.5, 'microSD card', 'system, games', 'SDMMC', 16), (26, 'Buttons', '11 keys', 'GPIO', 16), (34.5, 'Amplifier', 'PAM8302A', 'DSM', 9), (43, 'Clock', '24 MHz', 'XIN/XOUT', 16), (51.5, 'Service', 'recovery, UART', 'ADC, UART2', 16)):
+    for y, a, b, n, w in ((9, 'Screen', '1.54 inch ST7789', 'SPI', 16), (17.5, 'microSD card', 'system, games', 'SDMMC', 16), (26, 'Buttons', '11 keys', 'GPIO', 16), (34.5, 'Amplifier', 'PAM8302A', 'DSM', 9), (43, 'Clock', '24 MHz', 'XIN/XOUT', 16), (51.5, 'Service', 'recovery, extra pins', 'ADC, GPIO', 16)):
         box(94, y, w, 5.5, a, b); blk((80, y + 2.75), (94, y + 2.75)); t(81, y + 2, n)
     box(105.5, 34.5, 6, 5.5, 'Speaker'); blk((103, 37.25), (105.5, 37.25))
     red((18, 14), (24, 14)); red((36, 14), (42, 14)); red((12, 17), (12, 26)); red((12, 32), (12, 41)); red((18, 44), (30, 44), (30, 17)); t(18.5, 13.2, 'VBUS'); t(37.5, 13.2, 'VIN'); t(20, 43.2, 'BAT+')
@@ -87,9 +87,10 @@ def chip(P):
     for n, y in (('USB_DP', 8), ('USB_DM', 9)): w((L, Y + y), (L - 2, Y + y)); p.port(n, L - 2, Y + y, 'left')
     for n, y in (('SD_CMD', -26), ('SD_D0', -25), ('SD_D1', -24), ('SD_D2', -23), ('SD_D3', -22), ('LCD_SCL', -19), ('LCD_SDA', -18), ('LCD_RST', -17), ('LCD_CS', -16), ('VOL_UP', -14), ('VOL_DN', -13), ('AMP_EN', -12), ('UP', -11), ('DSM_N', -10), ('DSM_P', -9), ('A', -8), ('MENU', -7), ('LCD_BL', -5), ('LCD_DC', -4), ('BAT_ADC', 7)):
         w((R, Y + y), (R + 7, Y + y)); p.port(n, R + 7, Y + y, 'right', 'input' if n in ('VOL_UP', 'VOL_DN', 'UP', 'A', 'MENU', 'BAT_ADC') else 'bidirectional' if n[:4] in ('SD_C', 'SD_D') else 'output')
+    for i, n in enumerate(('GPIO3_C5', 'GPIO3_C6', 'GPIO3_C7', 'GPIO3_D0')): w((R, Y + 11 + i), (R + 7, Y + 11 + i)); p.port(n, R + 7, Y + 11 + i, 'right')
     p.h('R25', R + 3.5, Y - 27, line='above'); w((R, Y - 27), 'R25.1'); w('R25.2', (R + 7, Y - 27)); p.port('SD_CLK', R + 7, Y - 27, 'right', 'output'); p.h('R26', R + 3.5, Y - 21, line='below'); w((R, Y - 21), 'R26.1'); w('R26.2', (R + 6, Y - 21)); p.gnd(R + 6, Y - 21, 'right')
     for n, y in (('TX_R', -3), ('RX_R', -2), ('F_B', 0), ('F_LEFT', 1), ('F_START', 2), ('F_RIGHT', 3), ('F_SELECT', 4), ('F_DOWN', 5), ('RECOVERY', 8)): w((R, Y + y), (R + 6, Y + y)); p.net(n, R + 1, Y + y)
-    p.text(2, 90, 'SD_DET (pin 8) is always low = card in. High at power-on would turn the card off'); p.text(2, 91.5, 'Not used: Ethernet, microphones, camera pins 1 to 5 and 76 to 87 (1.8 V only)')
+    p.text(2, 90, 'SD_DET (pin 8) is always low = card in. High at power-on would turn the card off'); p.text(2, 91.5, 'Not used: Ethernet, microphones, camera pins 1 and 76 to 87 (1.8 V only)')
     p.cell(110, 4, 51, 26, 'CLOCK')
     p.part('Y1', 24.5, 14, ref=[-2.2, -2.4], val=[-.4, -2.4]); w((8, 14), 'Y1.1'); p.net('XIN', 9, 14); w('Y1.3', (34, 14)); p.gnd(24.5, 16); p.part('R23', 35.5, 14, 270); w('R23.1', (45, 14)); p.net('XOUT', 41.5, 14); p.h('R24', 24.5, 8, line='below'); w((17, 14), (17, 8), 'R24.1'); w('R24.2', (40, 8), (40, 14))
     p.part('C49', 17, 16.5); w((17, 14), 'C49.1'); p.gnd(17, 18); p.part('C50', 31, 16.5); w((31, 14), 'C50.1'); p.gnd(31, 18); p.net('XTAL2', 27, 14); p.text(4, 23.5, '27 pF fits the 18 pF crystal')
@@ -123,4 +124,9 @@ def outside():
     p.cell(88, 42, 73, 57, 'BUTTONS', 'Pull-ups are inside the chip')
     for i, n in enumerate(('UP', 'DOWN', 'LEFT', 'RIGHT', 'A', 'B', 'SELECT', 'START', 'VOL_UP', 'VOL_DN', 'MENU')):
         x, y = 9 + 24 * (i // 4), 13 + 11 * (i % 4); r = f'SW{i + 1}'; p.part(r, x + 4, y, ref=[-1, 1], val=[-1, 1.9]); p.port(n, x, y, 'left', 'output'); w((x, y), f'{r}.1'); w(f'{r}.2', (x + 8, y), (x + 8, y + 1)); p.gnd(x + 8, y + 1)
+    p.cell(4, 99, 84, 14, 'EXTRA PINS', 'Left column 3.3 V, shared with the volume buttons.  Right column 1.8 V only: 3.3 V can destroy these chip pins')
+    p.part('J6', 40, 9, ref=[-1, -3.4], val=[.6, -3.4])
+    for i, c in enumerate(('GPIO3_D0', 'GPIO3_C7', 'GPIO3_C6', 'GPIO3_C5'), 1): w(f'J6.{2 * i + 2}', (48, 7 + i)); p.port(c, 48, 7 + i, 'right')
+    for i, a in enumerate(('VOL_DN', 'VOL_UP'), 3): w((32, 7 + i), f'J6.{2 * i + 1}'); p.port(a, 32, 7 + i, 'left')
+    w((34, 7), 'J6.1'); p.pwr('VSW', 34, 7, 'left'); w((36, 8), 'J6.3'); p.gnd(36, 8, 'left'); w((34, 9), 'J6.5'); p.pwr('VCC_3V3', 34, 9, 'left'); w('J6.2', (46, 7)); p.pwr('VCC_1V8', 46, 7, 'right')
     return p

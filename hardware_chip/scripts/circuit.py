@@ -33,10 +33,11 @@ cap('VSW', u10b); two('r0402-100k', 'VCC_3V3', 'FB3'); two('r0402-22k', 'FB3', G
 
 SIG = {53: 'UP', 52: 'AMP_EN', 60: 'VOL_UP', 61: 'VOL_DN', 55: 'DSM_P', 54: 'DSM_N', 48: 'LCD_DC', 65: 'LCD_CS', 64: 'LCD_SCL', 63: 'LCD_SDA', 62: 'LCD_RST', 42: 'LCD_BL', 57: 'MENU', 56: 'A',
        33: 'F_LEFT', 32: 'F_B', 28: 'F_DOWN', 31: 'F_SELECT', 30: 'F_RIGHT', 29: 'F_START', 15: 'BAT_ADC', 16: 'RECOVERY', 11: 'SD_CLK_R', 12: 'SD_CMD', 10: 'SD_D0', 9: 'SD_D1', 14: 'SD_D2', 13: 'SD_D3', 8: 'SD_DET',
-       18: 'USB_DM', 19: 'USB_DP', 49: 'TX_R', 50: 'RX_R', 45: 'XIN', 46: 'XOUT', 21: 'LINEOUT', 22: 'VCM', 37: 'ZQ', 72: 'EXTR', 17: 'USB_1V8'}
+       18: 'USB_DM', 19: 'USB_DP', 49: 'TX_R', 50: 'RX_R', 45: 'XIN', 46: 'XOUT', 21: 'LINEOUT', 22: 'VCM', 37: 'ZQ', 72: 'EXTR', 17: 'USB_1V8',
+       2: 'GPIO3_C5', 3: 'GPIO3_C6', 4: 'GPIO3_C7', 5: 'GPIO3_D0'}   # spare pins on the header J6, 1.8 V only
 RAIL = {'VDD_0V9': 'VDD_0V9', 'VCC_1V8': 'VCC_1V8', 'VCC_DDR 1.8 V': 'VCC_1V8', 'VCC_3V3': 'VCC_3V3', 'GND': G}
 rows = json.load(open(ROOT + '/ai_badge/pcb_knowledge/library/rv1103_pins.json', encoding='utf8'))
-group('7. RV1103G1: processor with 64 MB memory', 'Signals sit on the same chip pins as in rev D, so the emulator stays the same.', 'Not used: Ethernet, camera (1.8 V only pins 1-5, 76-87), microphones.', height=280)
+group('7. RV1103G1: processor with 64 MB memory', 'Signals sit on the same chip pins as in rev D, so the emulator stays the same.', 'Not used: Ethernet, camera (1.8 V only pins 1, 76-87), microphones.', height=280)
 add('U5', 'rv1103g1', {r['pin']: SIG.get(r['pin']) or RAIL.get(r['supply']) for r in rows})
 group('8. Capacitors at the chip', 'Placed at the pin named in each line, not in one corner.', '0.9 V: 74 | 6 36 39 44 58 73 75    1.8 V: 34 35 40 | 38 | 23 | 17 47 66 88    3.3 V: 7 20 27 43 51 59 71', height=130)
 def dec(net, *pairs): [two(i, net, G, note=n) for i, n in pairs]
@@ -64,9 +65,11 @@ two('r0402-100k', 'AMP_EN', G); cap('VSW', u10b, n100)
 group('14. Buttons', 'Pull-ups are inside the chip. 1k: these six pins are also the', 'flash port, which the chip may drive while it starts.')
 for i, n in enumerate(('UP', 'DOWN', 'LEFT', 'RIGHT', 'A', 'B', 'SELECT', 'START', 'VOL_UP', 'VOL_DN', 'MENU'), 1): add(f'SW{i}', 'tactile-ts1187', {1: n, 2: G}, value=n)
 for n in ('LEFT', 'B', 'DOWN', 'SELECT', 'RIGHT', 'START'): two('r0402-1k', n, 'F_' + n)
-group('15. Screw holes')
+group('15. Extra pins', 'Top row 3.3 V, shared with the volume buttons. Bottom row 1.8 V only.')
+add('J6', None, {1: 'VSW', 3: G, 5: 'VCC_3V3', 7: 'VOL_DN', 9: 'VOL_UP', 2: 'VCC_1V8', 4: 'GPIO3_D0', 6: 'GPIO3_C7', 8: 'GPIO3_C6', 10: 'GPIO3_C5'}, symbol='Connector_Generic:Conn_02x05_Odd_Even', footprint='Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical', value='EXTRA PINS')
+group('16. Screw holes')
 for i in range(1, 5): add(f'H{i}', None, {1: G}, symbol='Mechanical:MountingHole_Pad', footprint='MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom', value='M2.5')
-spec = dict(name='retro_chip', title='Retro Pocket chip board', groups=groups, parts=parts, power_nets=['VBUS', 'VIN', 'VSW', G, 'VDD_0V9', 'VCC_1V8', 'VCC_3V3', 'USB_1V8'], rev='1', date='2026-12-27')
+spec = dict(name='retro_chip', title='Retro Pocket chip board', groups=groups, parts=parts, power_nets=['VBUS', 'VIN', 'VSW', G, 'VDD_0V9', 'VCC_1V8', 'VCC_3V3', 'USB_1V8'], rev='2', date='2026-12-28')
 if __name__ == '__main__':
     sys.path.insert(0, ROOT + '/pcb_mcp'); import engine as E, pages; spec['pages'] = pages.pages(spec); del spec['groups']
     go = E.build_sch

@@ -18,7 +18,8 @@ want = {'VDD_0V9': {'VDD_0V9'}, 'VCC_1V8': {'VCC_1V8', 'USB_1V8'}, 'VCC_DDR 1.8 
 t('every supply pin on the right voltage', all(chip[p['pin']] in want[p['supply']] for p in pins if p['supply']), f"{sum(bool(p['supply']) for p in pins)} pins")
 rails = {'VDD_0V9', 'VCC_1V8', 'VCC_3V3', 'VSW', 'VIN', 'VBUS', 'BAT+', 'GND', 'USB_1V8'}
 t('no signal pin touches a supply', not [p['pin'] for p in pins if not p['supply'] and chip[p['pin']] in rails])
-low = [p['pin'] for p in pins if any('GPIO3_' + b in json.dumps(p['functions']) + str(p['gpio']) for b in 'BCD')]; t('1.8 V only pins are left open', all(chip[p].startswith('unconnected') for p in low), f'{len(low)} pins')
+low = [p['pin'] for p in pins if any('GPIO3_' + b in json.dumps(p['functions']) + str(p['gpio']) for b in 'BCD')]; spare = {2: 'GPIO3_C5', 3: 'GPIO3_C6', 4: 'GPIO3_C7', 5: 'GPIO3_D0'}; t('1.8 V only pins are open, or go to nothing but the header J6', all(chip[p].startswith('unconnected') if p not in spare else chip[p] == spare[p] and sorted(r for r, _ in N[chip[p]]) == ['J6', 'U5'] for p in low), f'{len(low)} pins, {len(spare)} on J6')
+t('USB data joined from socket to chip', all({('U5', a), (r, '2')} == set(N[d]) and {('J1', 'A' + c[0]), ('J1', 'B' + c[1]), (r, '1')} <= set(N[s]) for a, r, d, s, c in (('19', 'R3', 'USB_DP', 'USB_C_P', '66'), ('18', 'R4', 'USB_DM', 'USB_C_N', '77'))))
 # same GPIO as rev D: Luckfox header pin -> chip pin
 R, _ = nets(ROOT + '/retro_console/pcb/kicad/retro_pocket.kicad_sch'); lf = {int(p): n for n, ps in R.items() for r, p in ps if r == 'U5'}
 hdr = {4: 'GPIO1_C7', 5: 'GPIO1_C6', 6: 'GPIO1_C5', 7: 'GPIO1_C4', 9: 'GPIO1_D2', 10: 'GPIO1_D3', 11: 'GPIO1_A2', 12: 'GPIO1_C0', 14: 'GPIO1_C1', 15: 'GPIO1_C2', 16: 'GPIO1_C3', 17: 'GPIO0_A4', 19: 'GPIO1_D0', 20: 'GPIO1_D1', 21: 'GPIO4_B1', 22: 'GPIO4_B0', 24: 'GPIO4_A6', 25: 'GPIO4_A2', 26: 'GPIO4_A3', 27: 'GPIO4_A4', 32: 'GPIO4_C1'}
