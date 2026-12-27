@@ -8,4 +8,6 @@
 | [musl](https://musl.libc.org) C library | inside the ready-built programs | musl contributors | MIT |
 | [KiCad libraries](https://www.kicad.org/libraries/license/) | symbols, footprints and 3D models in the board files | KiCad library team | CC BY-SA 4.0 with an exception for designs that use them |
 
+The solder pads of the RV1103 in `hardware_chip` were drawn for this project, with the pad sizes of the EasyEDA/JLCPCB library part.
+
 Used as information, nothing copied: [TI's booster layout example, page 17](https://www.ti.com/lit/ds/symlink/tps61046.pdf), the [Luckfox wiki](https://wiki.luckfox.com/Luckfox-Pico-Plus-Mini/), and photos of finished boards as a guide for placing the parts (the NES Classic mainboard, a TP4056 charger module and a PAM8302A amplifier module).

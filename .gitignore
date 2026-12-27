@@ -7,3 +7,7 @@ fp-info-cache
 /hardware/out/
 *.dll
 *.sav
+/case_chip/stl/
+/cover_tpu/stl/
+/cover_tpu/pictures/
+/case_chip/pictures/

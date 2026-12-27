@@ -8,11 +8,11 @@
 | :---: | :---: | :---: |
 | ![Printed case held in a hand, white and grey with red A and B buttons](docs/images/printed-front.jpg) | ![Front of the board](docs/images/pcb-front.png) | ![Back of the board](docs/images/pcb-back.png) |
 
-Retro Pocket plays Game Boy games on a [Luckfox Pico](https://wiki.luckfox.com/Luckfox-Pico-Plus-Mini/) (Rockchip RV1103) and a 1.54" screen. One board carries the buttons, battery charger, 5 V supply and loudspeaker amplifier. The design files, factory files, program and print files are all in this repository.
+Retro Pocket plays Game Boy games on a [Luckfox Pico](https://wiki.luckfox.com/Luckfox-Pico-Plus-Mini/) (Rockchip RV1103) and a 1.54" screen. One board carries the buttons, battery charger, 5 V supply and loudspeaker amplifier. A second board, with the RV1103 chip soldered on instead of the module, is designed too. The design files, factory files, program and print files are all in this repository.
 
 Made for the [Retro Board Jam](https://fabplane.com/retro-board-jam) (19 to 31 December 2026), with AI as the design partner.
 
-**Contents:** [Status](#status) · [Specifications](#specifications) · [Games running](#games-running) · [How it works](#how-it-works) · [Circuit board](#circuit-board) · [Case](#case) · [Build one](#build-one) · [How AI was used](#how-ai-was-used) · [License](#license)
+**Contents:** [Status](#status) · [Specifications](#specifications) · [Games running](#games-running) · [How it works](#how-it-works) · [Circuit board](#circuit-board) · [Chip board](#chip-board) · [Case](#case) · [Build one](#build-one) · [How AI was used](#how-ai-was-used) · [License](#license)
 
 ## Status
 
@@ -21,10 +21,15 @@ Made for the [Retro Board Jam](https://fabplane.com/retro-board-jam) (19 to 31 D
 | Emulator, screen, buttons | **Works on real hardware** (breadboard) | About 59.5 pictures per second with the whole screen moving |
 | Sound signal | **Works on real hardware** | Right notes measured on the output pins, no breaks, also after a restart |
 | Circuit board, revision D | Ready to order, **not built yet** | [DRC](hardware/reports/drc.rpt): 0 errors, 4 silkscreen warnings, 0 open connections. [ERC](hardware/reports/erc.rpt): 0 errors |
+| Chip board (RV1103 without the module) | Designed, **not built yet**. Build revision D first | [DRC](hardware_chip/reports/drc.rpt): 0 errors, 8 small warnings, 0 open connections. [ERC](hardware_chip/reports/erc.rpt): 0 errors |
 | Amplifier and speaker | **Not tested yet** | Circuit only |
 | Printed case | **Printed**, shells and buttons go together | [Photos and video](#case). Not yet tried with the board, screen or battery inside. [Fit check](case/check.txt) on the computer: 0 problems |
+| Soft TPU cover | **Printed** | [Cover](cover_tpu/README.md) |
+| Back shell for the chip board | Ready to print, **not printed yet** | [Fit check](case_chip/check.txt) on the computer: 0 problems |
 
 ## Specifications
+
+For revision D with the Luckfox Pico.
 
 | | |
 | --- | --- |
@@ -95,6 +100,16 @@ The front has what the player touches and sees. All other electronics and the ba
 
 It took four revisions to get here. [The design log](docs/design-log.md) shows each one and what was wrong with it. Board details: [hardware](hardware/README.md).
 
+## Chip board
+
+The next step: the same console with the RV1103 processor directly on a 4-layer board. One USB-C for charging and data, a memory card socket at the top edge, and no 5 V booster. The front stays the same.
+
+| Front (render) | Back (render) | New back shell (render) |
+| :---: | :---: | :---: |
+| ![Chip board, front](docs/images/chip/board-front.jpg) | ![Chip board, back](docs/images/chip/board-back.jpg) | ![Back shell with card slot](docs/images/chip/case-back.jpg) |
+
+**Not built or tested.** It needs machine assembly and a careful first power test. Files, checks and open questions: [hardware_chip](hardware_chip/README.md). Back shell: [case_chip](case_chip/README.md).
+
 ## Case
 
 The first print, still empty: no board or screen inside yet.
@@ -124,7 +139,13 @@ The engraved button names came out faint on this print. The photos show a white 
 
 These files are for a Bambu Lab A1 with a 0.4 mm nozzle. For other printers use the [STL files](case/print/parts). Details: [case](case/README.md).
 
+A soft [TPU cover](cover_tpu/README.md) goes over the closed case:
+
+<img src="docs/images/chip/cover-angle.jpg" width="300" alt="Case in a blue TPU cover (render)">
+
 ## Build one
+
+These steps are for revision D.
 
 1. **Try it on a breadboard first:** [wiring and software setup](docs/wiring.md). You need the Luckfox Pico, the screen, eight buttons and a microSD card.
 2. **Order the board:** upload `gerbers.zip`, 2 layers, 1.6 mm. For machine assembly add `BOM.csv` and `CPL.csv`. Read [before you order](hardware/README.md#before-you-order).
@@ -140,10 +161,13 @@ You also need four M2.5 x 12 screws for plastic, a flat 8 ohm speaker (at most 2
 ## Repository layout
 
 ```text
-docs/       wiring and setup, design log, pictures
-firmware/   emulator source and program, start script, test tools, two free games
-hardware/   KiCad project, factory files, check reports, scripts that generate the board
-case/       print files, STL files, scripts that generate the case
+docs/            wiring and setup, design log, pictures
+firmware/        emulator source and program, start script, test tools, two free games
+hardware/        revision D: KiCad project, factory files, check reports, scripts
+case/            case for revision D: print files, STL files, scripts
+cover_tpu/       soft cover for that case
+hardware_chip/   chip board: KiCad project, factory files, check reports
+case_chip/       back shell and soft cover for the chip board
 ```
 
 ## How AI was used

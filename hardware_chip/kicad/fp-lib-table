@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "pcb_kit") (type "KiCad") (uri "${KIPRJMOD}/lib/pcb_kit.pretty") (options "") (descr "")) (lib (name "retro_pocket") (type "KiCad") (uri "${KIPRJMOD}/lib/retro_pocket.pretty") (options "") (descr "")))

@@ -1,0 +1,73 @@
+# Chip board: the same console without the Luckfox module
+
+The RV1103 processor sits directly on the board. Screen, buttons, USB, power switch and screws are at the same places as on [revision D](../hardware/README.md), and the chip uses the same signals.
+
+> [!IMPORTANT]
+> **This board has never been built or tested.** Build [revision D](../hardware/README.md) first; it uses a module that already works. A clean check only means that the drawing is consistent.
+
+| Front | Back |
+| :---: | :---: |
+| ![Front of the chip board (render)](../docs/images/chip/board-front.jpg) | ![Back of the chip board (render)](../docs/images/chip/board-back.jpg) |
+
+*The render has no 3D model for the processor, buttons, power switch, USB socket and recovery button, so only their pads show.*
+
+## Compared with revision D
+
+| | Revision D | Chip board |
+| --- | --- | --- |
+| Processor | Luckfox Pico module, 21 x 51 mm | RV1103G1, 9 x 9 mm, 64 MB memory inside |
+| Supplies | Battery, 5 V booster, module's own regulators | Battery straight to 0.9, 1.8 and 3.3 V |
+| USB-C | Charging only; the module has a second one for data | One socket for charging and data |
+| Memory card | In the module, case must be opened | Socket at the top edge |
+| Layers | 2 | 4 |
+| Assembly | Possible by hand | By machine: pins are 0.35 mm apart, parts on both sides |
+
+## Files
+
+| File | Use |
+| --- | --- |
+| [kicad](kicad) | KiCad 10 project |
+| [schematic.pdf](schematic.pdf) | 4 pages: overview, power, processor, outside parts |
+| [gerbers.zip](factory/gerbers.zip), [BOM.csv](factory/BOM.csv), [CPL.csv](factory/CPL.csv) | Board production and machine assembly |
+| [order.md](order.md) | Settings, questions for the factory, direction of each chip |
+| [drc.rpt](reports/drc.rpt), [erc.rpt](reports/erc.rpt) | KiCad's reports |
+
+![Overview page of the schematic](../docs/images/chip/schematic-1.jpg)
+
+![Processor page of the schematic](../docs/images/chip/schematic-3.jpg)
+
+| Copper, back | Copper, front |
+| :---: | :---: |
+| ![Back copper](../docs/images/chip/copper-back.jpg) | ![Front copper](../docs/images/chip/copper-front.jpg) |
+
+## What was checked (28 December 2026)
+
+- KiCad: electrical check 0 errors, board check 0 errors, 0 open connections, board matches schematic. 8 small warnings remain: 5 about white print, 3 about loose copper ends.
+- The drawn circuit was read back and compared with the chip's pin list and with revision D: supplies, all 21 signals, voltages at worst tolerance, switch-on order.
+- The chip's solder pads were compared with JLCPCB's own part. All 89 pads and pin names agree.
+- Sizes were compared with JLCPCB's published limits. Two points need their answer: see [order.md](order.md).
+
+## Choices
+
+| Choice | Why |
+| --- | --- |
+| 0.900 V for the logic | Middle of the allowed 0.85 to 0.95 V |
+| 0.9 V starts 1.8 V, 1.8 V starts 3.3 V | The order does not depend on chip tolerances |
+| Amplifier on the battery side | No booster needed. A little less loud |
+| Card-detect pin always low | The console always starts from the card |
+| 1k in six button lines | These pins can be driven by the chip at start |
+
+The pair of USB tracks is calculated at 93 ohm with layer build JLC04161H-7628 (wanted: 90). Card tracks differ by up to 8.7 mm in length, more than the chip guide's 3.05 mm. That is accepted for normal 3.3 V card speeds only.
+
+## Not certain
+
+1. **Have one board made without the processor (U5)** and measure 0.9, 1.8 and 3.3 V and their order at the test pads before a board with the chip gets power.
+2. The Linux image was made for the Luckfox module and has not been tried here.
+3. The software must switch off at about 3.4 V battery. This is not written yet.
+4. Use only a battery **with its own protection circuit**, as on revision D.
+
+The back shell for this board is in [case_chip](../case_chip/README.md).
+
+## Scripts
+
+The circuit, placement and copper are described in `scripts/` (`circuit.py`, `pages.py`, `placement.py`, `copper.py`). They need a private drawing tool that is not in this repository, so they are here to read, not to run. To change the board, edit the KiCad project.

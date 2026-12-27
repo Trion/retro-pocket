@@ -1,6 +1,6 @@
 # Design log
 
-The whole design was made on 25 and 26 December 2026. This is what changed and why.
+Revision D and its case were made on 25 and 26 December 2026, the soft cover on 27 December, the chip board and its back shell on 27 and 28 December. This is what changed and why.
 
 ## Four board revisions
 
@@ -38,9 +38,23 @@ The whole design was made on 25 and 26 December 2026. This is what changed and w
 
 The first case was 28 mm thick because the computer board sat in sockets. Soldering it straight to the board and using a thinner battery gave 19 mm. The price: the computer board cannot be unplugged, and a smaller battery plays for less time.
 
+## From the module to the bare chip
+
+| Step | What came out |
+| --- | --- |
+| Circuit | Same signals as revision D. Three supplies that start one after the other. The booster is gone |
+| Schematic | Drawn in four pages with real wires, after the style of Espressif's ESP-VoCat schematic |
+| Placement | Front unchanged. Memory card, screen plug and USB at the top edge, processor in the middle, supplies down one side |
+| Tracks | Four layers. Freerouting laid most of the signals; a path finder written for this board closed the last ones |
+| Factory check | 14 holes moved out of solder pads, thicker white print, processor pads changed to the size JLCPCB uses |
+| Back shell | Card slot with a hollow for a fingertip, pin hole for RECOVERY, one USB opening. The front shell and buttons are used again |
+
+It is not built. The [open questions](../hardware_chip/README.md#not-certain) are listed with the board.
+
 ## Still to do
 
 - Build revision D and measure the supply, charging current and battery life
 - Listen to the amplifier and speaker
 - Check the real fit of the screen and board in the printed case
+- Ask the factory the [three questions](../hardware_chip/order.md#ask-jlcpcb-first), then build one chip board without its processor and measure the supplies
 - Make the engraved button names on the case easier to read

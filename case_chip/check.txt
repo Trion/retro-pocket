@@ -1,0 +1,42 @@
+ok   shell_back one closed body 1 bodies, 19.8 cm3, 71.0 x 105.0 x 12.6
+ok      flat on the bed 
+   undersides over 50 degrees, mm2 by height: {0.1: 1.1, 0.2: 1.0, 0.6: 31.8, 4.5: 91.5, 7.0: 15.6, 8.3: 3.4, 9.3: 27.6, 10.9: 1.0, 11.2: 9.1, 11.5: 1.0}
+ok   cover one closed body 1 bodies, 24.8 cm3, 74.9 x 108.9 x 22.4
+ok      flat on the bed 
+   undersides over 50 degrees, mm2 by height: {11.8: 34.6, 13.5: 1.2, 13.6: 1.2, 13.7: 17.7, 18.8: 14.4}
+ok   front shell is the old one 
+ok   back shell / board apart -0.00 mm3, air 0.00 mm
+ok   back shell / screen_board apart 0.00 mm3, air 1.66 mm
+ok   back shell / glass apart 0.00 mm3, air 6.00 mm
+ok   back shell / picture apart 0.00 mm3, air 6.00 mm
+ok   back shell / switches apart 0.00 mm3, air 1.64 mm
+ok   back shell / leds apart 0.00 mm3, air 6.00 mm
+ok   back shell / small_parts apart 0.00 mm3, air 2.05 mm
+ok   back shell / card_socket apart 0.00 mm3, air 0.44 mm
+ok   back shell / battery_plug apart 0.00 mm3, air 2.04 mm
+ok   back shell / recovery apart 0.00 mm3, air 0.91 mm
+ok   back shell / usb_c apart 0.00 mm3, air 0.15 mm
+ok   back shell / power_switch apart 0.00 mm3, air 0.90 mm
+ok   back shell / battery apart 0.00 mm3, air 0.25 mm
+ok   back shell / speaker apart 0.00 mm3, air 0.45 mm
+ok   back shell / usb_cable apart 0.00 mm3, air 0.28 mm
+ok   back shell / card apart 0.00 mm3, air 0.50 mm
+ok   back shell / screen_pins apart 0.00 mm3, air 2.45 mm
+ok   screws only pierce the four thin skins 3.14 mm3
+ok   back shell / shell_front apart 0.00
+ok   back shell / btn_a apart 0.00
+ok   back shell / btn_b apart 0.00
+ok   back shell / btn_select apart 0.00
+ok   back shell / btn_start apart 0.00
+ok   back shell / btn_menu apart 0.00
+ok   back shell / btn_volp apart 0.00
+ok   back shell / btn_volm apart 0.00
+ok   back shell / btn_dpad apart 0.00
+battery to its plug 0.9 mm; battery to parts 9.0 mm
+ok   board drops straight into the back shell -0.00 mm3
+ok   an 11 mm fingertip fits behind the card 0.00 mm3
+ok   a 1 mm pin reaches RECOVERY 
+ok   cover does not cut into case or buttons 0.000
+ok   cable plug passes the cover 
+ok   card free of the cover 
+outside size [71.0, 105.0, 19.0] | PROBLEMS: 0
