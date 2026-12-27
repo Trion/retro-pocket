@@ -9,7 +9,7 @@ The RV1103 processor sits directly on the board. Screen, buttons, USB, power swi
 | :---: | :---: |
 | ![Front of the chip board (render)](../docs/images/chip/board-front.jpg) | ![Back of the chip board (render)](../docs/images/chip/board-back.jpg) |
 
-*The render has no 3D model for the processor, buttons, power switch, USB socket and recovery button, so only their pads show.*
+*Renders with the 3D models of the LCSC parts. The screen module is not shown.*
 
 ## Compared with revision D
 
@@ -29,6 +29,8 @@ The RV1103 processor sits directly on the board. Screen, buttons, USB, power swi
 | [kicad](kicad) | KiCad 10 project |
 | [schematic.pdf](schematic.pdf) | 4 pages: overview, power, processor, outside parts |
 | [gerbers.zip](factory/gerbers.zip), [BOM.csv](factory/BOM.csv), [CPL.csv](factory/CPL.csv) | Board production and machine assembly |
+| [retro_chip_board.step](3d/retro_chip_board.step) | Whole board in 3D, for measuring in CAD. Without screen, battery and speaker |
+| [models](models) | 3D models of the LCSC parts, used by the KiCad project |
 | [order.md](order.md) | Settings, questions for the factory, direction of each chip |
 | [drc.rpt](reports/drc.rpt), [erc.rpt](reports/erc.rpt) | KiCad's reports |
 
@@ -45,6 +47,7 @@ The RV1103 processor sits directly on the board. Screen, buttons, USB, power swi
 - KiCad: electrical check 0 errors, board check 0 errors, 0 open connections, board matches schematic. 8 small warnings remain: 5 about white print, 3 about loose copper ends.
 - The drawn circuit was read back and compared with the chip's pin list and with revision D: supplies, all 21 signals, voltages at worst tolerance, switch-on order.
 - The chip's solder pads were compared with JLCPCB's own part. All 89 pads and pin names agree.
+- The 3D models of the LCSC parts were laid over the board: their pads match, and nothing touches the case ([result](../case_chip/check_real.txt)). The coils keep KiCad's model, because LCSC's model shows a taller type.
 - Sizes were compared with JLCPCB's published limits. Two points need their answer: see [order.md](order.md).
 
 ## Choices

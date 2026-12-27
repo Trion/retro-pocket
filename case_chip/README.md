@@ -29,7 +29,7 @@ Bambu Lab A1, 0.4 nozzle, 0.20 mm, no supports. Times are from Bambu Studio. STL
 ## Not certain
 
 - How far the memory card stands out of its socket. The maker's drawing could not be opened; the slot position comes from the socket's 3D model.
-- USB socket, power switch and buttons are simple blocks in the check, with published sizes.
+- USB socket, card socket, power switch, buttons and battery socket were also measured with the 3D models of the LCSC parts ([check_real.txt](check_real.txt)): nothing touches. These are models, not measured parts.
 - Battery at most 30 x 35 x 6 mm **with protection circuit**, speaker at most 20 x 30 x 5 mm, as before.
 
 Change sizes in `scripts/build.py`, then run `python scripts/build.py`. The last line must say `PROBLEMS: 0`. It writes new STL files to `print/parts/`; slice them with 0.20 mm layers.

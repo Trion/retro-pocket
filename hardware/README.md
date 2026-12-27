@@ -4,6 +4,7 @@ Handheld board, 66 x 100 mm, 2 layers, for the Luckfox Pico and the 1.54" ST7789
 
 - Open in KiCad 10: [kicad/retro_pocket.kicad_pro](kicad/retro_pocket.kicad_pro). Schematic as PDF: [schematic.pdf](schematic.pdf).
 - Factory files: [gerbers.zip](factory/gerbers.zip) (board), [BOM.csv](factory/BOM.csv) (parts with LCSC numbers), [CPL.csv](factory/CPL.csv) (positions for machine assembly).
+- Whole board in 3D with the models of the LCSC parts, for measuring in CAD: [retro_pocket_rev_d.step](3d/retro_pocket_rev_d.step). Without Luckfox, screen, battery and speaker.
 - Checked on 26 December 2026: [electrical check](reports/erc.rpt) 0 errors, [board check](reports/drc.rpt) 0 errors, 0 open connections, board matches schematic. Four warnings remain, all about silkscreen: the USB connector outline passes the board edge, and the screen outline crosses two pads. **No board has been built or tested yet.**
 - All 25 LCSC part numbers were in stock on 26 December 2026.
 

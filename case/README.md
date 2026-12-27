@@ -19,7 +19,7 @@ Times and grams are from Bambu Studio. Single STL files are in `print/parts/`, a
 | :---: | :---: | :---: |
 | ![Printed case, front](../docs/images/printed-front.jpg) | ![Printed case, back](../docs/images/printed-back.jpg) | ![Printed case, side](../docs/images/printed-side.jpg) |
 
-**All four plates have been printed, and the shells and buttons go together.** The case has not been tried with the board, screen, speaker or battery inside. Those fits were checked on the computer only ([check.txt](check.txt)).
+**All four plates have been printed, and the shells and buttons go together.** The case has not been tried with the board, screen, speaker or battery inside. Those fits were checked on the computer only ([check.txt](check.txt)), later also with the 3D models of the LCSC parts ([check_real.txt](../case_chip/check_real.txt)).
 
 Known fault: the engraved button names (MENU, SELECT, START, A, B) are faint and hard to read on the first print.
 
