@@ -10,7 +10,8 @@ def nets(sch):
         if k in n: sys.exit(f'FAIL two different nets are called {k}')
         n[k] += [(E.kids(k, 'ref')[0][1], E.kids(k, 'pin')[0][1]) for k in E.kids(q, 'node')]
     return n, val
-N, V = nets(D + '/../kicad/retro_chip.kicad_sch'); at = {p: n for n, ps in N.items() for p in ps}; bad = 0
+PRJ = os.environ.get('CHIP_DIR', D + '/../kicad')
+N, V = nets(PRJ + '/retro_chip.kicad_sch'); at = {p: n for n, ps in N.items() for p in ps}; bad = 0
 def t(name, ok, info=''):
     global bad; bad += not ok; print('PASS' if ok else 'FAIL', name, info)
 pins = json.load(open(ROOT + '/ai_badge/pcb_knowledge/library/rv1103_pins.json', encoding='utf8')); chip = {p['pin']: at.get(('U5', str(p['pin'])), '') for p in pins}
@@ -19,6 +20,7 @@ t('every supply pin on the right voltage', all(chip[p['pin']] in want[p['supply'
 rails = {'VDD_0V9', 'VCC_1V8', 'VCC_3V3', 'VSW', 'VIN', 'VBUS', 'BAT+', 'GND', 'USB_1V8'}
 t('no signal pin touches a supply', not [p['pin'] for p in pins if not p['supply'] and chip[p['pin']] in rails])
 low = [p['pin'] for p in pins if any('GPIO3_' + b in json.dumps(p['functions']) + str(p['gpio']) for b in 'BCD')]; spare = {2: 'GPIO3_C5', 3: 'GPIO3_C6', 4: 'GPIO3_C7', 5: 'GPIO3_D0'}; t('1.8 V only pins are open, or go to nothing but the header J6', all(chip[p].startswith('unconnected') if p not in spare else chip[p] == spare[p] and sorted(r for r, _ in N[chip[p]]) == ['J6', 'U5'] for p in low), f'{len(low)} pins, {len(spare)} on J6')
+t('Ethernet pins 67 to 70 go to the pads J7 and nothing else', all(set(N[n]) == {('U5', c), ('J7', q)} for n, c, q in (('ETH_RX-', '67', '1'), ('ETH_RX+', '68', '2'), ('ETH_TX-', '69', '4'), ('ETH_TX+', '70', '5'))) and at['J7', '3'] == 'GND')
 t('USB data joined from socket to chip', all({('U5', a), (r, '2')} == set(N[d]) and {('J1', 'A' + c[0]), ('J1', 'B' + c[1]), (r, '1')} <= set(N[s]) for a, r, d, s, c in (('19', 'R3', 'USB_DP', 'USB_C_P', '66'), ('18', 'R4', 'USB_DM', 'USB_C_N', '77'))))
 # same GPIO as rev D: Luckfox header pin -> chip pin
 R, _ = nets(ROOT + '/retro_console/pcb/kicad/retro_pocket.kicad_sch'); lf = {int(p): n for n, ps in R.items() for r, p in ps if r == 'U5'}
@@ -34,5 +36,5 @@ sup = collections.Counter(chip.values()); t('100nF for every 0.9 V and 3.3 V pin
 part = {(r, at.get((r, p))) for r, p in at}; t('every coil joins its regulator', all({at[f'L{i}', '1'], at[f'L{i}', '2']} == {f'SW{i}', r} for i, r in ((1, 'VDD_0V9'), (2, 'VCC_1V8'), (3, 'VCC_3V3'))))
 t('order: PG of 0.9 V starts 1.8 V, 1.8 V starts 3.3 V', at['U3', '5'] == at['U4', '1'] and len(between('VCC_1V8', at['U6', '1'])) == 1)
 t('no net with one pin only', not [n for n, p in N.items() if len(p) < 2 and not n.startswith('unconnected')])
-t('all parts have an LCSC number', True, 'without: ' + ', '.join(p['ref'] for p in E.expand(json.load(open(D + '/../kicad/retro_chip.spec.json', encoding='utf8')), False)['parts'] if not p['lcsc']))
+t('all parts have an LCSC number', True, 'without: ' + ', '.join(p['ref'] for p in E.expand(json.load(open(PRJ + '/retro_chip.spec.json', encoding='utf8')), False)['parts'] if not p['lcsc']))
 print('failed', bad); sys.exit(bool(bad))

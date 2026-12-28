@@ -855,10 +855,10 @@
     "64": "LCD_SCL",
     "65": "LCD_CS",
     "66": "VCC_1V8",
-    "67": null,
-    "68": null,
-    "69": null,
-    "70": null,
+    "67": "ETH_RX-",
+    "68": "ETH_RX+",
+    "69": "ETH_TX-",
+    "70": "ETH_TX+",
     "71": "VCC_3V3",
     "72": "EXTR",
     "73": "VDD_0V9",
@@ -2455,11 +2455,31 @@
    ]
   },
   {
+   "ref": "J7",
+   "nets": {
+    "1": "ETH_RX-",
+    "2": "ETH_RX+",
+    "3": "GND",
+    "4": "ETH_TX-",
+    "5": "ETH_TX+"
+   },
+   "group": "16. Ethernet pads",
+   "symbol": "Connector_Generic:Conn_01x05",
+   "footprint": "retro_pocket:Ethernet_Pads",
+   "value": "ETHERNET",
+   "at": [
+    41.8,
+    11.42,
+    180,
+    "back"
+   ]
+  },
+  {
    "ref": "H1",
    "nets": {
     "1": "GND"
    },
-   "group": "16. Screw holes",
+   "group": "17. Screw holes",
    "symbol": "Mechanical:MountingHole_Pad",
    "footprint": "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom",
    "value": "M2.5",
@@ -2475,7 +2495,7 @@
    "nets": {
     "1": "GND"
    },
-   "group": "16. Screw holes",
+   "group": "17. Screw holes",
    "symbol": "Mechanical:MountingHole_Pad",
    "footprint": "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom",
    "value": "M2.5",
@@ -2491,7 +2511,7 @@
    "nets": {
     "1": "GND"
    },
-   "group": "16. Screw holes",
+   "group": "17. Screw holes",
    "symbol": "Mechanical:MountingHole_Pad",
    "footprint": "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom",
    "value": "M2.5",
@@ -2507,7 +2527,7 @@
    "nets": {
     "1": "GND"
    },
-   "group": "16. Screw holes",
+   "group": "17. Screw holes",
    "symbol": "Mechanical:MountingHole_Pad",
    "footprint": "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom",
    "value": "M2.5",
@@ -2529,7 +2549,7 @@
   "VCC_3V3",
   "USB_1V8"
  ],
- "rev": "2",
+ "rev": "3",
  "date": "2026-12-28",
  "pages": [
   {
@@ -6500,23 +6520,6 @@
      "wire",
      [
       63,
-      81
-     ],
-     [
-      58,
-      81
-     ]
-    ],
-    [
-     "net",
-     "EXTR",
-     58.5,
-     81
-    ],
-    [
-     "wire",
-     [
-      63,
       68
      ],
      [
@@ -7008,6 +7011,107 @@
      "bidirectional"
     ],
     [
+     "wire",
+     [
+      63,
+      81
+     ],
+     [
+      61,
+      81
+     ],
+     [
+      61,
+      82.5
+     ],
+     [
+      58,
+      82.5
+     ]
+    ],
+    [
+     "net",
+     "EXTR",
+     58.5,
+     82.5
+    ],
+    [
+     "wire",
+     [
+      63,
+      77
+     ],
+     [
+      61,
+      77
+     ]
+    ],
+    [
+     "port",
+     "ETH_RX-",
+     61,
+     77,
+     "left",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     [
+      63,
+      78
+     ],
+     [
+      61,
+      78
+     ]
+    ],
+    [
+     "port",
+     "ETH_RX+",
+     61,
+     78,
+     "left",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     [
+      63,
+      79
+     ],
+     [
+      61,
+      79
+     ]
+    ],
+    [
+     "port",
+     "ETH_TX-",
+     61,
+     79,
+     "left",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     [
+      63,
+      80
+     ],
+     [
+      61,
+      80
+     ]
+    ],
+    [
+     "port",
+     "ETH_TX+",
+     61,
+     80,
+     "left",
+     "bidirectional"
+    ],
+    [
      "part",
      "R25",
      94.5,
@@ -7241,7 +7345,7 @@
      54,
      95.5,
      1.5,
-     "Not used: Ethernet, microphones, camera pins 1 and 76 to 87 (1.8 V only)",
+     "Not used: microphones, camera pins 1 and 76 to 87 (1.8 V only)",
      "black"
     ],
     [
@@ -9818,6 +9922,111 @@
      50,
      106,
      "right"
+    ],
+    [
+     "cell",
+     88,
+     99,
+     30,
+     14,
+     "ETHERNET",
+     "Pads only. Needs a LAN transformer"
+    ],
+    [
+     "part",
+     "J7",
+     109,
+     109,
+     0,
+     0,
+     {
+      "ref": [
+       1.2,
+       -0.8
+      ],
+      "val": [
+       1.2,
+       0.1
+      ]
+     }
+    ],
+    [
+     "wire",
+     [
+      102,
+      107
+     ],
+     "J7.1"
+    ],
+    [
+     "port",
+     "ETH_RX-",
+     102,
+     107,
+     "left",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     [
+      102,
+      108
+     ],
+     "J7.2"
+    ],
+    [
+     "port",
+     "ETH_RX+",
+     102,
+     108,
+     "left",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     [
+      105,
+      109
+     ],
+     "J7.3"
+    ],
+    [
+     "gnd",
+     105,
+     109,
+     "left"
+    ],
+    [
+     "wire",
+     [
+      102,
+      110
+     ],
+     "J7.4"
+    ],
+    [
+     "port",
+     "ETH_TX-",
+     102,
+     110,
+     "left",
+     "bidirectional"
+    ],
+    [
+     "wire",
+     [
+      102,
+      111
+     ],
+     "J7.5"
+    ],
+    [
+     "port",
+     "ETH_TX+",
+     102,
+     111,
+     "left",
+     "bidirectional"
     ]
    ],
    "link": [
@@ -10153,7 +10362,49 @@
    "side": "back"
   },
   {
-   "text": "RETRO POCKET CHIP 2",
+   "text": "RX-",
+   "x": 38.9,
+   "y": 6.34,
+   "size": 0.9,
+   "side": "back"
+  },
+  {
+   "text": "RX+",
+   "x": 38.9,
+   "y": 8.879999999999999,
+   "size": 0.9,
+   "side": "back"
+  },
+  {
+   "text": "G",
+   "x": 38.9,
+   "y": 11.42,
+   "size": 0.9,
+   "side": "back"
+  },
+  {
+   "text": "TX-",
+   "x": 38.9,
+   "y": 13.96,
+   "size": 0.9,
+   "side": "back"
+  },
+  {
+   "text": "TX+",
+   "x": 38.9,
+   "y": 16.5,
+   "size": 0.9,
+   "side": "back"
+  },
+  {
+   "text": "LAN",
+   "x": 41.8,
+   "y": 18.6,
+   "size": 1,
+   "side": "back"
+  },
+  {
+   "text": "RETRO POCKET CHIP 3",
    "x": 22.5,
    "y": 86.5,
    "size": 1.4,

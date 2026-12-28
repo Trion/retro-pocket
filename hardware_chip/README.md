@@ -21,6 +21,7 @@ The RV1103 processor sits directly on the board. Screen, buttons, USB, power swi
 | Memory card | In the module, case must be opened | Socket at the top edge |
 | Layers | 2 | 4 |
 | Extra pins | None | 10 holes, see [below](#extra-pins) |
+| Wired network | None | 5 pads for an outside socket, see [below](#ethernet-pads) |
 | Assembly | Possible by hand | By machine: pins are 0.35 mm apart, parts on both sides |
 
 ## Files
@@ -76,6 +77,25 @@ A free header, **J6**, sits on the back below the test pads: 2 x 5 holes, 2.54 m
 - SPI at 3.3 V: the screen holes (J4) carry SPI0. TX, RX and G beside J6 are the serial console, 115200 baud, 3.3 V.
 - Pins fitted here do not fit in the case: the battery and speaker lie next to them. For the case use thin wires with tape over the solder joints.
 - Each other use must be switched on in the Linux device tree. Not tried.
+
+## Ethernet pads
+
+Five bare solder pads, **J7**, on the back between the screen holes and the chip, 2.54 mm apart, print "LAN". They are the chip's own 10/100 Mbit network port, for later use. Top to bottom:
+
+| Pad | Chip | Goes to the network socket (RJ45 pin) |
+| --- | --- | --- |
+| RX- | pin 67 | RD-, pin 6 |
+| RX+ | pin 68 | RD+, pin 3 |
+| G | Ground | Ground |
+| TX- | pin 69 | TD-, pin 2 |
+| TX+ | pin 70 | TD+, pin 1 |
+
+- **Never join a network cable directly to these pads.** A transformer must sit between: use an RJ45 socket with the transformer inside (10/100, "MagJack") on a small board of its own.
+- The transformer's two centre taps each go through their own 10 nF capacitor to ground, not to 3.3 V, as on the Luckfox Pico Plus. Ready-made boards with a network chip (W5500, ENC28J60, LAN8720) do not fit these pads.
+- Keep the wires short (about 5 cm or less) and twist RX- with RX+ and TX- with TX+.
+- The port must be switched on in the Linux device tree. The Luckfox Pico Plus uses the same port and is the example to follow.
+- The case has no opening for a network socket.
+- Not built, not tried. The tracks are calculated at 102 ohm on the back (wanted: 100); the two tracks of a pair differ by about 3 mm, too little to matter at this speed.
 
 ## What was checked (28 December 2026)
 

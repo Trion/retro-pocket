@@ -37,7 +37,7 @@ Machine directions can differ from KiCad's. Compare with [this picture](../docs/
 ## Not in the lists
 
 - J4, the screen: solder your own module by hand, without a socket (thin case).
-- J6, the extra pins: 10 empty holes.
+- J6, the extra pins: 10 empty holes. J7, Ethernet: 5 bare pads.
 - J5, the speaker: two wires. TP1-TP7 are bare test pads.
 
 ## Stock on 2026-12-28

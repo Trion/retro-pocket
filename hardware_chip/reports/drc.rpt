@@ -1,5 +1,5 @@
 ** Drc report for retro_chip.kicad_pcb **
-** Created on 2026-12-28T10:07:46 **
+** Created on 2026-12-28T10:46:23 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 6 DRC violations **
@@ -16,16 +16,16 @@
     @(140.8200 mm, 103.4000 mm): Footprint J6
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(108.2500 mm, 97.3100 mm): Polygon of U6 on B.Silkscreen
-    @(107.9536 mm, 96.9100 mm): Segment of R17 on B.Silkscreen
+    @(107.9536 mm, 87.3100 mm): Segment of R11 on B.Silkscreen
+    @(108.2500 mm, 87.7100 mm): Polygon of U3 on B.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(108.2500 mm, 92.5100 mm): Polygon of U4 on B.Silkscreen
     @(107.9536 mm, 92.1100 mm): Segment of R14 on B.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(107.9536 mm, 87.3100 mm): Segment of R11 on B.Silkscreen
-    @(108.2500 mm, 87.7100 mm): Polygon of U3 on B.Silkscreen
+    @(108.2500 mm, 97.3100 mm): Polygon of U6 on B.Silkscreen
+    @(107.9536 mm, 96.9100 mm): Segment of R17 on B.Silkscreen
 
 ** Found 0 unconnected pads **
 

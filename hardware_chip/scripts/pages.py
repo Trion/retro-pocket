@@ -83,14 +83,16 @@ def chip(P):
         for y in range(a, b + 1): w((L, Y + y), (L - 2, Y + y))
         w((L - 2, Y + a), (L - 2, Y + b)); m = Y + (a + b) // 2; w((L - 2, m), (L - 3, m)); p.pwr(net, L - 3, m, 'left')
     w((L, Y - 8), (L - 3, Y - 8)); p.pwr('VCC_1V8', L - 3, Y - 8, 'left'); w((L, Y + 2), (L - 2, Y + 2), (L - 2, Y + 3)); w((L, Y + 3), (L - 3, Y + 3)); p.gnd(L - 3, Y + 3, 'left')
-    for n, y in (('ZQ', -15), ('USB_1V8', -9), ('XOUT', 5), ('XIN', 6), ('LINEOUT', 11), ('VCM', 12), ('EXTR', 21)): w((L, Y + y), (L - 5, Y + y)); p.net(n, L - 4.5, Y + y)
+    for n, y in (('ZQ', -15), ('USB_1V8', -9), ('XOUT', 5), ('XIN', 6), ('LINEOUT', 11), ('VCM', 12)): w((L, Y + y), (L - 5, Y + y)); p.net(n, L - 4.5, Y + y)
     for n, y in (('USB_DP', 8), ('USB_DM', 9)): w((L, Y + y), (L - 2, Y + y)); p.port(n, L - 2, Y + y, 'left')
     for n, y in (('SD_CMD', -26), ('SD_D0', -25), ('SD_D1', -24), ('SD_D2', -23), ('SD_D3', -22), ('LCD_SCL', -19), ('LCD_SDA', -18), ('LCD_RST', -17), ('LCD_CS', -16), ('VOL_UP', -14), ('VOL_DN', -13), ('AMP_EN', -12), ('UP', -11), ('DSM_N', -10), ('DSM_P', -9), ('A', -8), ('MENU', -7), ('LCD_BL', -5), ('LCD_DC', -4), ('BAT_ADC', 7)):
         w((R, Y + y), (R + 7, Y + y)); p.port(n, R + 7, Y + y, 'right', 'input' if n in ('VOL_UP', 'VOL_DN', 'UP', 'A', 'MENU', 'BAT_ADC') else 'bidirectional' if n[:4] in ('SD_C', 'SD_D') else 'output')
     for i, n in enumerate(('GPIO3_C5', 'GPIO3_C6', 'GPIO3_C7', 'GPIO3_D0')): w((R, Y + 11 + i), (R + 7, Y + 11 + i)); p.port(n, R + 7, Y + 11 + i, 'right')
+    w((L, Y + 21), (L - 2, Y + 21), (L - 2, Y + 22.5), (L - 5, Y + 22.5)); p.net('EXTR', L - 4.5, Y + 22.5)
+    for n, y in (('ETH_RX-', 17), ('ETH_RX+', 18), ('ETH_TX-', 19), ('ETH_TX+', 20)): w((L, Y + y), (L - 2, Y + y)); p.port(n, L - 2, Y + y, 'left')
     p.h('R25', R + 3.5, Y - 27, line='above'); w((R, Y - 27), 'R25.1'); w('R25.2', (R + 7, Y - 27)); p.port('SD_CLK', R + 7, Y - 27, 'right', 'output'); p.h('R26', R + 3.5, Y - 21, line='below'); w((R, Y - 21), 'R26.1'); w('R26.2', (R + 6, Y - 21)); p.gnd(R + 6, Y - 21, 'right')
     for n, y in (('TX_R', -3), ('RX_R', -2), ('F_B', 0), ('F_LEFT', 1), ('F_START', 2), ('F_RIGHT', 3), ('F_SELECT', 4), ('F_DOWN', 5), ('RECOVERY', 8)): w((R, Y + y), (R + 6, Y + y)); p.net(n, R + 1, Y + y)
-    p.text(2, 90, 'SD_DET (pin 8) is always low = card in. High at power-on would turn the card off'); p.text(2, 91.5, 'Not used: Ethernet, microphones, camera pins 1 and 76 to 87 (1.8 V only)')
+    p.text(2, 90, 'SD_DET (pin 8) is always low = card in. High at power-on would turn the card off'); p.text(2, 91.5, 'Not used: microphones, camera pins 1 and 76 to 87 (1.8 V only)')
     p.cell(110, 4, 51, 26, 'CLOCK')
     p.part('Y1', 24.5, 14, ref=[-2.2, -2.4], val=[-.4, -2.4]); w((8, 14), 'Y1.1'); p.net('XIN', 9, 14); w('Y1.3', (34, 14)); p.gnd(24.5, 16); p.part('R23', 35.5, 14, 270); w('R23.1', (45, 14)); p.net('XOUT', 41.5, 14); p.h('R24', 24.5, 8, line='below'); w((17, 14), (17, 8), 'R24.1'); w('R24.2', (40, 8), (40, 14))
     p.part('C49', 17, 16.5); w((17, 14), 'C49.1'); p.gnd(17, 18); p.part('C50', 31, 16.5); w((31, 14), 'C50.1'); p.gnd(31, 18); p.net('XTAL2', 27, 14); p.text(4, 23.5, '27 pF fits the 18 pF crystal')
@@ -129,4 +131,7 @@ def outside():
     for i, c in enumerate(('GPIO3_D0', 'GPIO3_C7', 'GPIO3_C6', 'GPIO3_C5'), 1): w(f'J6.{2 * i + 2}', (48, 7 + i)); p.port(c, 48, 7 + i, 'right')
     for i, a in enumerate(('VOL_DN', 'VOL_UP'), 3): w((32, 7 + i), f'J6.{2 * i + 1}'); p.port(a, 32, 7 + i, 'left')
     w((34, 7), 'J6.1'); p.pwr('VSW', 34, 7, 'left'); w((36, 8), 'J6.3'); p.gnd(36, 8, 'left'); w((34, 9), 'J6.5'); p.pwr('VCC_3V3', 34, 9, 'left'); w('J6.2', (46, 7)); p.pwr('VCC_1V8', 46, 7, 'right')
+    p.cell(88, 99, 30, 14, 'ETHERNET', 'Pads only. Needs a LAN transformer'); p.part('J7', 21, 10, ref=[1.2, -.8], val=[1.2, .1])
+    for i, n in enumerate(('ETH_RX-', 'ETH_RX+', None, 'ETH_TX-', 'ETH_TX+'), 1):
+        w((14 if n else 17, 7 + i), f'J7.{i}'); p.port(n, 14, 7 + i, 'left') if n else p.gnd(17, 7 + i, 'left')
     return p

@@ -1,4 +1,4 @@
-(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "ea5a039d-3880-5716-89d9-67bec7fb84df") (paper "A3") (title_block (title "Power") (date "2026-12-28") (rev "2") (company "Retro Pocket chip board")) (lib_symbols (symbol "Connector:USB_C_Receptacle_USB2.0_16P"
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "ea5a039d-3880-5716-89d9-67bec7fb84df") (paper "A3") (title_block (title "Power") (date "2026-12-28") (rev "3") (company "Retro Pocket chip board")) (lib_symbols (symbol "Connector:USB_C_Receptacle_USB2.0_16P"
 		(pin_names
 			(offset 1.016)
 		)
