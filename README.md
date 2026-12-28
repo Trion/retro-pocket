@@ -21,7 +21,7 @@ Made for the [Retro Board Jam](https://fabplane.com/retro-board-jam) (19 to 31 D
 | Emulator, screen, buttons | **Works on real hardware** (breadboard) | About 59.5 pictures per second with the whole screen moving |
 | Sound signal | **Works on real hardware** | Right notes measured on the output pins, no breaks, also after a restart |
 | Circuit board, revision D | Ready to order, **not built yet** | [DRC](hardware/reports/drc.rpt): 0 errors, 4 silkscreen warnings, 0 open connections. [ERC](hardware/reports/erc.rpt): 0 errors |
-| Chip board (RV1103 without the module) | Designed, **not built yet**. Build revision D first | [DRC](hardware_chip/reports/drc.rpt): 0 errors, 8 small warnings, 0 open connections. [ERC](hardware_chip/reports/erc.rpt): 0 errors |
+| Chip board (RV1103 without the module) | Designed, **not built yet**. Build revision D first | [DRC](hardware_chip/reports/drc.rpt): 0 errors, 6 small warnings, 0 open connections. [ERC](hardware_chip/reports/erc.rpt): 0 errors |
 | Amplifier and speaker | **Not tested yet** | Circuit only |
 | Printed case | **Printed**, shells and buttons go together | [Photos and video](#case). Not yet tried with the board, screen or battery inside. [Fit check](case/check.txt) on the computer: 0 problems |
 | Soft TPU cover | **Printed** | [Cover](cover_tpu/README.md) |

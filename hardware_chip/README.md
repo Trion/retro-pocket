@@ -79,7 +79,7 @@ A free header, **J6**, sits on the back below the test pads: 2 x 5 holes, 2.54 m
 
 ## What was checked (28 December 2026)
 
-- KiCad: electrical check 0 errors, board check 0 errors, 0 open connections, board matches schematic. 8 small warnings remain: 5 about white print, 2 about short loose copper ends, 1 because the print around J6 was left out.
+- KiCad: electrical check 0 errors, board check 0 errors, 0 open connections, board matches schematic. 6 small warnings remain: 5 about white print, 1 because the print around J6 was left out.
 - The drawn circuit was read back and compared with the chip's pin list and with revision D: supplies, all 21 signals, voltages at worst tolerance, switch-on order.
 - The chip's solder pads were compared with JLCPCB's own part. All 89 pads and pin names agree.
 - The 3D models of the LCSC parts were laid over the board: their pads match, and nothing touches the case ([result](../case_chip/check_real.txt)). The coils keep KiCad's model, because LCSC's model shows a taller type.
@@ -95,7 +95,7 @@ A free header, **J6**, sits on the back below the test pads: 2 x 5 holes, 2.54 m
 | Card-detect pin always low | The console always starts from the card |
 | 1k in six button lines | These pins can be driven by the chip at start |
 
-The pair of USB tracks is calculated at 93 ohm with layer build JLC04161H-7628 (wanted: 90). Card tracks differ by up to 8.7 mm in length, more than the chip guide's 3.05 mm. That is accepted for normal 3.3 V card speeds only.
+The pair of USB tracks is calculated at 93 ohm with layer build JLC04161H-7628 (wanted: 90). Card tracks differ by up to 9.7 mm in length, more than the chip guide's 3.05 mm. That is accepted for normal 3.3 V card speeds only.
 
 ## Not certain
 

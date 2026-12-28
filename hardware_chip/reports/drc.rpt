@@ -1,14 +1,8 @@
 ** Drc report for retro_chip.kicad_pcb **
-** Created on 2026-12-28T03:11:16 **
+** Created on 2026-12-28T10:07:46 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 8 DRC violations **
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(139.9850 mm, 75.6750 mm): Track [GPIO3_C5] on B.Cu, length 0.1768 mm
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(145.4500 mm, 68.7000 mm): Track [SD_D0] on F.Cu, length 2.4749 mm
+** Found 6 DRC violations **
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(105.0000 mm, 50.0000 mm): Segment on Edge.Cuts
