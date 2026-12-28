@@ -51,6 +51,19 @@ The first case was 28 mm thick because the computer board sat in sockets. Solder
 
 It is not built. The [open questions](../hardware_chip/README.md#not-certain) are listed with the board.
 
+## How AI was used
+
+The design was made in conversation with Claude (Anthropic) in Claude Code.
+
+| The maker | The AI |
+| --- | --- |
+| Chose the idea, the modules, the size and the look | Read datasheets and proposed the circuit |
+| Turned down the first part layouts and set the direction for the last one with photos of real boards | Wrote the scripts that draw the schematic and place the parts |
+| Built the breadboard, found the wiring fault, printed the case, judged the picture on the real screen | Wrote the screen, sound and button code, and measured it on the connected board |
+| Decided on batteries with built-in protection and on the 19 mm case | Designed the case and wrote its collision checks |
+
+Tracks were routed with [Freerouting](https://github.com/freerouting/freerouting), and KiCad's own checks were run on the result. The problems that were found, and how they were solved, are listed above.
+
 ## Still to do
 
 - Build revision D and measure the supply, charging current and battery life

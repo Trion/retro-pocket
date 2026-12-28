@@ -29,6 +29,10 @@ Pin 1 is top left, pin 20 bottom left, pin 21 bottom right, pin 40 top right.
 - These are the same signals as the Waveshare Pico-LCD-1.3 (also ST7789, 240 x 240), so Luckfox's own FBTFT setting fits. Switch it on with `FBTFT_ENABLE=1` in `/etc/luckfox.cfg`.
 - The driver switches the backlight the wrong way round with this screen. The start script [S99zretro](../firmware/tools/S99zretro) corrects it at every start.
 
+<img src="images/photo-breadboard.jpg" width="450" alt="Luckfox Pico and screen wired on a breadboard">
+
+*First wiring, before the screen worked: one wire is in the wrong place. Follow the table, not the photo.*
+
 ## Buttons: 8 push buttons
 
 Connect one leg to the Luckfox pin and the other leg to any GND (3, 8, 13, 18, 23, 28, 33, 38).

@@ -8,6 +8,12 @@ Handheld board, 66 x 100 mm, 2 layers, for the Luckfox Pico and the 1.54" ST7789
 - Checked on 26 December 2026: [electrical check](reports/erc.rpt) 0 errors, [board check](reports/drc.rpt) 0 errors, 0 open connections, board matches schematic. Four warnings remain, all about silkscreen: the USB connector outline passes the board edge, and the screen outline crosses two pads. **No board has been built or tested yet.**
 - All 25 LCSC part numbers were in stock on 26 December 2026.
 
+![Board seen at an angle (render)](../docs/images/pcb-angle.png)
+
+| Charger and booster (render) | Schematic ([PDF](schematic.pdf)) |
+| :---: | :---: |
+| <img src="../docs/images/pcb-power-closeup.png" width="260" alt="Close view of the charger and booster"> | ![Schematic](../docs/images/schematic.png) |
+
 ## How the parts are placed (revision D)
 
 The arrangement was guided by photos of three finished products: the NES Classic mainboard, a TP4056 charger module and a PAM8302A amplifier module.

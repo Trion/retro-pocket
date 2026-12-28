@@ -21,7 +21,19 @@ Times and grams are from Bambu Studio. Single STL files are in `print/parts/`, a
 
 **All four plates have been printed, and the shells and buttons go together.** The case has not been tried with the board, screen, speaker or battery inside. Those fits were checked on the computer only ([check.txt](check.txt)), later also with the 3D models of the LCSC parts ([check_real.txt](../case_chip/check_real.txt)).
 
+![Printed case turned in a hand](../docs/images/printed-case.gif)
+
+*[Sharper video, MP4](../docs/images/printed-case.mp4)*
+
+<img src="../docs/images/printed-front-shell.jpg" width="400" alt="Printed front shell with all buttons in place">
+
 Known fault: the engraved button names (MENU, SELECT, START, A, B) are faint and hard to read on the first print.
+
+The renders show cream; the photos show a white front shell.
+
+| Front (render) | Back (render) | Inside the back shell (render) |
+| :---: | :---: | :---: |
+| ![Front of the case](../docs/images/case-front.png) | ![Back view](../docs/images/case-back.png) | ![Inside the back shell](../docs/images/case-inside.png) |
 
 ## What to buy
 
