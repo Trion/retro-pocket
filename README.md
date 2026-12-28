@@ -12,6 +12,8 @@ Retro Pocket plays Game Boy games on a [Luckfox Pico](https://wiki.luckfox.com/L
 
 Made for the [Retro Board Jam](https://fabplane.com/retro-board-jam) (19 to 31 December 2026), with AI as the design partner.
 
+**Download:** ready-packed board, case and program files are on the [releases page](https://github.com/Trion/retro-pocket/releases).
+
 **Contents:** [Status](#status) · [Specifications](#specifications) · [Games running](#games-running) · [How it works](#how-it-works) · [Circuit board](#circuit-board) · [Chip board](#chip-board) · [Case](#case) · [Build one](#build-one) · [How AI was used](#how-ai-was-used) · [License](#license)
 
 ## Status
